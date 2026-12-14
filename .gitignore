@@ -1,0 +1,12 @@
+/Scroll-Ink-Brush/labels.json
+/Scroll-Ink-Brush/demo.json
+/Scroll-Ink-Brush.html
+/Brush-Evidence.html
+/packets/
+/test-exports/
+*.bin
+*.zip
+*.jsonl
+*.tif
+*.tiff
+__pycache__/
