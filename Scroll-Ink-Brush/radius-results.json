@@ -1,0 +1,34 @@
+{
+  "center-disk": {
+    "initial": 6753642,
+    "remaining": 2155384,
+    "tiles": 58,
+    "worse": 0,
+    "steps": 451,
+    "removed": 0.6808560477443133
+  },
+  "center-guided": {
+    "initial": 6753642,
+    "remaining": 1898143,
+    "tiles": 58,
+    "worse": 0,
+    "steps": 459,
+    "removed": 0.7189452742683133
+  },
+  "displaced-disk": {
+    "initial": 6753642,
+    "remaining": 2381341,
+    "tiles": 58,
+    "worse": 0,
+    "steps": 451,
+    "removed": 0.6473989885753495
+  },
+  "displaced-guided": {
+    "initial": 6753642,
+    "remaining": 2729541,
+    "tiles": 58,
+    "worse": 0,
+    "steps": 462,
+    "removed": 0.5958416214540243
+  }
+}

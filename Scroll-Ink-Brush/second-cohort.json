@@ -1,0 +1,212 @@
+{
+  "L": {
+    "sc": "PHerc0009B",
+    "seg": "20250919125754-auto_grown_20250919055754487_inp_hr",
+    "label": "PHerc0009B/segments/20250919125754-auto_grown_20250919055754487_inp_hr/ink-labels/2.401um-volume-20250820154339/20260918/",
+    "src": "PHerc0009B/segments/20250919125754-auto_grown_20250919055754487_inp_hr/ink-detection/PHerc0009B-20250919125754-2.401um-0.35m-77keV-volume-20250820154339-20260417190342-new_canon_autoresearch_recipe-tile256-stride128.tif",
+    "arrays": {
+      "supervision/zarr.json": "88cb33598a9dee89b2a0642e7b871ccaec2e399c02a4347d79b6b49b9137ffbb",
+      "supervision/c/0/0": "2d318752d184d7c8511e94d1ce922763bb3a7e3e9961b600a2583e18402f82ff",
+      "inklabels/zarr.json": "88cb33598a9dee89b2a0642e7b871ccaec2e399c02a4347d79b6b49b9137ffbb",
+      "inklabels/c/0/0": "0cc10bdea158286650e69a49b012fea5d7ae1442bc0ba6567516fe8f2bd09b64"
+    },
+    "shape": [
+      25360,
+      20520
+    ],
+    "eligible": 41,
+    "packets": {
+      "L-20480-11264.bin": "494f167355f77122fff07b677552ee6e6de53da700587d3ce2ffdd73c0dae54e",
+      "L-20480-9216.bin": "97224117f3f5ae15b9669bd7dd283b30a23484619c85548b480885a609ada0d6",
+      "L-19456-9216.bin": "bbfcfebb6334a72ee1f6d506f90a81993ee24a974c5e67841a71111495d3bc56",
+      "L-18432-12288.bin": "321728aa11c4a75af7bcb5a4ffcfdb1ebb022b27152ddf7863aa5c4ac9def9aa",
+      "L-20480-8192.bin": "ecf8af76176356ef669ee6c5a887810a85f47339a5af354406cd6c881eb97f66",
+      "L-19456-6144.bin": "7e64cc52fd04c560b94a20fa2b1292e90c95a14686fb7f7bfd3cd75c80844c71",
+      "L-19456-8192.bin": "d0069cd5d5ea1937b4f3054006709674cfe7f8e21283ff38d4aae7c30e0f040f",
+      "L-18432-13312.bin": "8eb0c8d51fd880c440f2a454acd49515449d8f86aa6c05d5a4bd132f4fa5e2fd",
+      "L-19456-12288.bin": "f06c4825ac18ba7397592fc51719b5abe64ed4ac1dd6ef046a7ad334e44745dc",
+      "L-22528-9216.bin": "fe96a5680df48f19f66d282647c999b2610ea768c260a3f368ade7a5324b2b36",
+      "L-18432-11264.bin": "f9babc5425a4a812fb9adbdc9dc177451a14f58da1ec49a0dc30fb5baaceb1f1",
+      "L-22528-8192.bin": "4fe4076faab68dd73faa60cb86482c56131905d0cdf288091786547b02e3b550"
+    },
+    "header": "21ac53f2e5ffa4c8e5d7c30fbaff20c6def50238419e21c83e4aecffab5b964d",
+    "total": 50079066,
+    "etag": "\"7b3de8c599d4eda233de7a6e96b57d05-6\"",
+    "type": "fragment"
+  },
+  "M": {
+    "sc": "PHerc0500P2",
+    "seg": "20250825181859--1",
+    "label": "PHerc0500P2/segments/20250825181859--1/ink-labels/2.215um-volume-20250526151718/20260918/",
+    "src": "PHerc0500P2/segments/20250825181859--1/ink-detection/PHerc0500P2-20250825181859-2.215um-0.4m-111keV-volume-20250526151718-20260417190342-new_canon_autoresearch_recipe-tile256-stride128.tif",
+    "arrays": {
+      "supervision/zarr.json": "99c56460dbb4792b17adde31eb6566aa144b2de10465390e3ab631e47aaa29d2",
+      "supervision/c/0/0": "65ee5446091d3fc39d601a5ad1a26313f081adf7b258aa4bbb210088f7898f96",
+      "inklabels/zarr.json": "99c56460dbb4792b17adde31eb6566aa144b2de10465390e3ab631e47aaa29d2",
+      "inklabels/c/0/0": "a0722c0a4c2a6e3ed9b0a22fcbcad08b051ec636b40958f77fe459dc28b15d5f"
+    },
+    "shape": [
+      24760,
+      13880
+    ],
+    "eligible": 41,
+    "packets": {
+      "M-18432-5120.bin": "ea1dd32ca4c40937db91738c288678ca46ace29b398196e7b98c1d01dfee6857",
+      "M-18432-7168.bin": "3a73a7bc585c8f66aa39a316a823bef2e1c7485e56b9323f60ab09aff56f3536",
+      "M-11264-4096.bin": "2da30912cf89b004ef72180ce6a354b26d874c4531dddef17d9b04985e0b11b4",
+      "M-19456-8192.bin": "fe48a74de70eb16ecbe1ff3352d5b88ca2aee69781d73803770b4bb5c24ee713",
+      "M-16384-4096.bin": "2f22e95af395f6db531152fca5308ac4f3d81fd2071ff9b22b15d85017820855",
+      "M-18432-0.bin": "a033c3338e7b1672dc4827b9f919ca26f90bc0b03e125ae5ca00cfcfde1e556f",
+      "M-10240-5120.bin": "f025321fc44697c956427fa88c7ad2d9be82a9bc2177a628a84813a02fa98073",
+      "M-12288-8192.bin": "a40db0a35b55e625501f6727f2b4232ce3ec002b9b4e84100137bf9b913fe842",
+      "M-12288-3072.bin": "b4718d17518f56d38cd6f26db3a5662d694d77bea06e60df6ce8cbb0e9997a5e",
+      "M-11264-5120.bin": "1e8c0adbfe6e4f7b199a24673982c23fd3a6cd05dd1ed39e8c051c51534b4c9e",
+      "M-15360-4096.bin": "996fb12069fd7f6c83c2fbc2e096791bdeacf28c57b836ab16b6f7140318ca61",
+      "M-11264-6144.bin": "e7ea6760718ff67f1a3bee4e808de76c4d75da0f07c9856bab0c3174762f6f8b"
+    },
+    "header": "b22887ed4c6bc2645cf1cf4ce04ef80d1d9d02ccf6105853879e1b313d979aaf",
+    "total": 21255633,
+    "etag": "\"de9b6302af337e3931bf40986e0c36ba-3\"",
+    "type": "fragment"
+  },
+  "N": {
+    "sc": "PHercParis4",
+    "seg": "20230702185753",
+    "label": "PHercParis4/segments/20230702185753/ink-labels/2.4um-volume-20260411134726/20260918/",
+    "src": "PHercParis4/segments/20230702185753/ink-detection/PHercParis4-20230702185753-2.4um-0.22m-78keV-volume-20260411134726-20260417190342-new_canon_autoresearch_recipe-tile256-stride128.tif",
+    "arrays": {
+      "supervision/zarr.json": "01a5a403b723638732ee80f7051bc12709c115844150de18c5ff07ebdbe022aa",
+      "supervision/c/0/0": "aea6e3cc2bdbe9d265a4f9e307c8ca0c8defc5dadc397ab03df7b807374d1be5",
+      "inklabels/zarr.json": "01a5a403b723638732ee80f7051bc12709c115844150de18c5ff07ebdbe022aa",
+      "inklabels/c/0/0": "1a7d77d4ea035ca95f928e4ebbd499f6a73d82c3e0bcaffe9f86a2e556a8a4f0"
+    },
+    "shape": [
+      50600,
+      36400
+    ],
+    "eligible": 108,
+    "packets": {
+      "N-7168-17408.bin": "b2b52e81d03816baf3ca5c937fbf1f845ba01d25ca51e8d8abe7e4f71131ca6d",
+      "N-8192-12288.bin": "bed584be3c1560108e3f9857c94ba758743810e4eb710e1f99dc66a5f859d27c",
+      "N-31744-16384.bin": "feddd717d6490b45c7f0792e5940fd179d5fd7153d7c486dbc0ec51d3e74b2b2",
+      "N-34816-17408.bin": "b826bbaa2000e280d8829fd6c40af88136502403c4d02e748f45803941ce14cb",
+      "N-15360-20480.bin": "d960c0e33d33bf30c8bd97885f64c6491126b2b7aa66f237d7dc35cf0ede1e9b",
+      "N-16384-20480.bin": "07513bb6328bb353d1934913f5948e20176af5602f342cd2be14463a4f05057f",
+      "N-32768-22528.bin": "bed7f0c04e37de518f02013b7404c30457cef38ab6fffe0af57c1e5e2f29614e",
+      "N-4096-22528.bin": "900bf1838f33c2185db7fd51e3f94f08412a97cdadccef9f43f3b9d9b078d7b3",
+      "N-21504-4096.bin": "8df5e25b717c83376eb526e38559f0c14560c36a5946acf976aaeb049e2c0bab",
+      "N-7168-13312.bin": "c777a45008fc6c89b4ca9a7b8a63907662e861a54266da1ed2baef133e8a5377",
+      "N-6144-24576.bin": "3cc11465ac32041eeab0e7d6eec58be6358049174e39594963916de3f58cad6e",
+      "N-13312-27648.bin": "d7df19067721ee0bcb812658819d0171df176f84fd149cd85e8f3f50cca5e10f"
+    },
+    "header": "53234d1cec0d7ceea4237e3bc49c61ffcadab89e5fc1e1a4cae250ba2207e26e",
+    "total": 166927520,
+    "etag": "\"3089c6359e03e063627b825288bd734d-20\"",
+    "type": "scroll"
+  },
+  "P": {
+    "sc": "PHerc0139",
+    "seg": "20250108000005-w030_2025010818",
+    "label": "PHerc0139/segments/20250108000005-w030_2025010818/ink-labels/2.399um-volume-20260102150214/20260918/",
+    "src": "PHerc0139/segments/20250108000005-w030_2025010818/ink-detection/PHerc0139-20250108000005-2.399um-0.22m-78keV-volume-20260102150214-20260417190342-new_canon_autoresearch_recipe-tile256-stride128.tif",
+    "arrays": {
+      "supervision/zarr.json": "863316340e7d65f87a1c067d825945eb184a7e8b8e50a50d53e72d40eb5a1103",
+      "supervision/c/0/0": "fbfa6f92fc84be62ce548686ad4f2d9492a72eb337ebf00ceee686af52ad1db2",
+      "inklabels/zarr.json": "863316340e7d65f87a1c067d825945eb184a7e8b8e50a50d53e72d40eb5a1103",
+      "inklabels/c/0/0": "6aa3ab951653fb208e216f1f08f0236128dfa0dea7589979e1e0f35c1d42a91b"
+    },
+    "shape": [
+      27760,
+      29040
+    ],
+    "eligible": 12,
+    "packets": {
+      "P-11264-16384.bin": "1e98dafc87c4790b1373d2757adf28ef3aa028bfd8e9029b304ff98490121795",
+      "P-10240-13312.bin": "0efddd79c34325536f829512adc3387eb31a423efcbf1246a1f44a1f90c0de5e",
+      "P-11264-18432.bin": "052a5d1aff3983d4a440ff799870dde8febb784e6d2666c74208e911f48c84f2",
+      "P-11264-15360.bin": "353edf259f53a9668df602f3e0e983d41c7cc95527470006c57396128e4667ff",
+      "P-10240-17408.bin": "9ca743089b9327b4f29ca33e5e4614cfc528d60bac4bd56d63cd4f13660c04ce",
+      "P-9216-12288.bin": "c8569ad1018265139f6f7ff827c5db73cc7894474cfef9ec13bfbdf8fd47a32f",
+      "P-12288-15360.bin": "6ae5dbae1706ba96d41ca7c7d6259875048f0419708728d384ab9b5c0ca63fba",
+      "P-14336-12288.bin": "c1dd91b3bc81c3914e9ed91a4c95e5a60cd787cf93e0423669ae7c870452b782",
+      "P-10240-12288.bin": "44eb248d9c27a348bca693dbde3966341ba2ad09e2eb036ddf2717c39f3e6ac0",
+      "P-12288-17408.bin": "2a73fa2d65bf050951c6d296f4a8fd301b88d90d14ac0b5e019d61b739e11d7c",
+      "P-11264-17408.bin": "573a0f9f0be0ac2041cd8c05fa48522b41820a993321ae127e6afe875a1bf6b2",
+      "P-12288-16384.bin": "922665cd1350739d138caea274cc0588e46485c14148041081fb9ea31bdd9fc1"
+    },
+    "header": "95ce94b15fed604d113bd552133934cde344665a2f89671bad392c6e86249c03",
+    "total": 78790854,
+    "etag": "\"0937dcb57504f19e6e0f8f399b368334-10\"",
+    "type": "scroll"
+  },
+  "R": {
+    "sc": "PHerc1667",
+    "seg": "20240304141531-w013_20240304141531_flatboi",
+    "label": "PHerc1667/segments/20240304141531-w013_20240304141531_flatboi/ink-labels/2.399um-volume-20251217075048/20260918/",
+    "src": "PHerc1667/segments/20240304141531-w013_20240304141531_flatboi/ink-detection/PHerc1667-20240304141531-2.399um-0.22m-78keV-volume-20251217075048-20260417190342-new_canon_autoresearch_recipe-tile256-stride128.tif",
+    "arrays": {
+      "supervision/zarr.json": "986c85df88edbdc363ca17c7daafdd424166d1d6a85a478c2852f4c8b5963b35",
+      "supervision/c/0/0": "b8cdd150af782c92d015a09d9036ebcf5f0a22c66027a3d55f41a8180ba71ff0",
+      "inklabels/zarr.json": "986c85df88edbdc363ca17c7daafdd424166d1d6a85a478c2852f4c8b5963b35",
+      "inklabels/c/0/0": "928dc59d8e85071a89cdfb347c7e21f4f36b2cd609e2714749f8a0dfec76354b"
+    },
+    "shape": [
+      41600,
+      79600
+    ],
+    "eligible": 53,
+    "packets": {
+      "R-19456-13312.bin": "5b99bfc87f10144f3e2f0fbd0cc2e57d95f3f3fb4523bc82df6e85b010073b49",
+      "R-26624-11264.bin": "7a0e0bd894490bbefdedcc8d330fe24b0bb8d4a820e8a25bcbe0cfa0174f4399",
+      "R-5120-17408.bin": "299b51727b670b4924bac5479b05f8659a9803521fc04631c9838f70accf1d1c",
+      "R-11264-9216.bin": "6c790e0321e0477e601763b1a8783d13e3ce863faf8f4f1cf6ae961aa5dcbcb7",
+      "R-24576-14336.bin": "19a399dec17c3941a075ac6d035c7b425a085f5050eb2f0aec43bc7e530fda61",
+      "R-11264-7168.bin": "c4a7a6686e28c3f9f3e59f97c4d43984313690824240f6ed28b5829d63d8e39f",
+      "R-16384-10240.bin": "de6f052297ce134c7d8ca8cbe0bcd5f5e6d0d6939484a881870ac05a56b77ee9",
+      "R-28672-17408.bin": "0ddd3fbe750f33b312e748c86a3efd9a18679daf844b44b0efb00c50633a000f",
+      "R-20480-14336.bin": "f8ce3f48bb2178ec9199c93cc1dc4b2c6661381186933ff592943211217a62fd",
+      "R-27648-17408.bin": "55325f6b48e4ed79b385aac023c7f71fa00ca48cadbfe3fbff95874a3e993bb5",
+      "R-24576-3072.bin": "31b4169ff62dd64ae4663794ead3500400c352367e732d9502bf757b1e0369ea",
+      "R-11264-6144.bin": "4bfcb12fb60f7fd1df204c84a13d73e035f91452dfaf2d871247da96ae19c2a8"
+    },
+    "header": "e9b896780d83860b72ebcd0676917e41b80318a7ba07b6e5de7568769dc5802d",
+    "total": 268611809,
+    "etag": "\"28e0bf8947297c7a3ed31f8788741633-33\"",
+    "type": "scroll"
+  },
+  "S": {
+    "sc": "PHerc0841",
+    "seg": "20260221022814-auto_grown_20260220174252405",
+    "label": "PHerc0841/segments/20260221022814-auto_grown_20260220174252405/ink-labels/2.403um-volume-20260319124803/20260918/",
+    "src": "PHerc0841/segments/20260221022814-auto_grown_20260220174252405/ink-detection/PHerc0841-20260221022814-2.403um-0.22m-77keV-volume-20260319124803-20260417190342-new_canon_autoresearch_recipe-tile256-stride128.tif",
+    "arrays": {
+      "supervision/zarr.json": "8fa09ab665742820410ef57e9c646b2b35ab0e92c11fee9e872f548d7792de95",
+      "supervision/c/0/0": "3a7c92e661081679659233af2e779af8e56d65934ea307401d654ad57ea5ff10",
+      "inklabels/zarr.json": "8fa09ab665742820410ef57e9c646b2b35ab0e92c11fee9e872f548d7792de95",
+      "inklabels/c/0/0": "f021bf82f3481111421a01b6daf19e825dccaa35d896b2a4dc17dac264fb4bd6"
+    },
+    "shape": [
+      14660,
+      19100
+    ],
+    "eligible": 17,
+    "packets": {
+      "S-4096-8192.bin": "e7e8c69ddda71f3bcb109e7bf7acd0f68f484412a8151c744aeaf2cde348b62a",
+      "S-2048-10240.bin": "61f89c9eafa2e00057b2978790b6e3084b3a8f93f1b8712304ede4e4eb44c17d",
+      "S-5120-11264.bin": "b06028d0272223e8cd637aa13b1cb4d95bbee93a4081002f59a2801b817b3e90",
+      "S-5120-7168.bin": "b374cc3e542d3d9163e5b79c9102fb36fe44802c816bb8cd3c9cf83bd7702979",
+      "S-4096-11264.bin": "5b143ceac3f8852f7e582ff0e27ca767081a84f1739c82a3e49deb194ca9f7ac",
+      "S-6144-11264.bin": "788580ee447014bfda9cd1d428301ebbcbf0855844931a52aa8863ff59d289ba",
+      "S-5120-9216.bin": "d3e8a09e3056ea3cd8c57e0d22f03f22b5c6b945644cdf9eaab639eaf6385728",
+      "S-4096-10240.bin": "7617e921034baf5b2c82e04000d84418a31e72a3a63722673b0e5c1f53a67c53",
+      "S-7168-6144.bin": "a16eec7571eaf113b618095d64608504772cec1be4d88e643307743972ce7244",
+      "S-6144-10240.bin": "f741b23e5cfca1939b7c3d22999052dc8d03583fc2ddfc0e76bd60539082d7bf",
+      "S-7168-5120.bin": "d8b02701c0c343f8ed99b8246f96458542fc76209e8ba9ae904ecc4bffb566b9",
+      "S-3072-9216.bin": "7cb1509b56f932cf286bf187975b901eacb1821c893e2beb4df62ff93e02d8fa"
+    },
+    "header": "782f4299448a418892ef4f98c544a9e583a1b9269d4f79c9934a75618b095934",
+    "total": 23329965,
+    "etag": "\"3f6c378ebd1ebc74d5e53ceff9d8ef84-3\"",
+    "type": "scroll"
+  }
+}

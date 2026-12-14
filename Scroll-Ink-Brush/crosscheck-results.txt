@@ -1,0 +1,18 @@
+Matched 7392 clicks.
+False guided {'corrected': 5121216, 'introduced': 514876, 'outside': 149784}
+False adaptive {'corrected': 4923353, 'introduced': 622331, 'outside': 115145}
+False wand {'corrected': 4189337, 'introduced': 1079453, 'outside': 200056}
+False disk56 {'corrected': 3215517, 'introduced': 354033, 'outside': 25165}
+False disk72 {'corrected': 3950335, 'introduced': 662889, 'outside': 65663}
+False disk88 {'corrected': 4301135, 'introduced': 957690, 'outside': 105813}
+False disk112 {'corrected': 4316938, 'introduced': 1164522, 'outside': 200975}
+False inscribed {'corrected': 3700458, 'introduced': 8937, 'outside': 1433}
+True guided {'corrected': 4214476, 'introduced': 638021, 'outside': 189249}
+True adaptive {'corrected': 3974637, 'introduced': 695447, 'outside': 152867}
+True wand {'corrected': 4132072, 'introduced': 1092133, 'outside': 192567}
+True disk56 {'corrected': 3032979, 'introduced': 389689, 'outside': 33386}
+True disk72 {'corrected': 3750994, 'introduced': 645649, 'outside': 75428}
+True disk88 {'corrected': 4180697, 'introduced': 996523, 'outside': 123193}
+True disk112 {'corrected': 4202190, 'introduced': 1172769, 'outside': 193112}
+True inscribed {'corrected': 3307894, 'introduced': 193547, 'outside': 42109}
+All replay records match after removing elapsed times.

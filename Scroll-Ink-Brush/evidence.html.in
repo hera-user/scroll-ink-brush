@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Scroll Ink Brush · Correction replay</title>
+<style>
+*{box-sizing:border-box}
+:root{font:15px/1.5 "Segoe UI",Arial,sans-serif;color:#203b34;background:#f7f5ef}
+body{margin:auto;max-width:1510px;padding:26px clamp(14px,4vw,56px)}
+h1,h2,p{margin:0}h1,h2{font:400 clamp(26px,2.7vw,40px)/1.18 Georgia,serif}
+h2{font-size:23px}small,.small,footer{color:#51665c;font-size:13px}
+header,.row,.score,.links,label{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #cfcfc3;padding-bottom:18px;justify-content:space-between}
+.strap{font-size:11px;text-transform:uppercase;letter-spacing:1.4px;font-weight:bold;color:#48675c}
+.push{margin-left:auto}.badge{color:#215649;background:#e1ece2;border-radius:99px;padding:6px 13px;font-size:13px}
+section{margin:20px 0}.summary{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}
+.score{display:grid;grid-template-columns:120px minmax(100px,1fr) 72px;margin:9px 0}
+.score strong{text-align:right;font-variant-numeric:tabular-nums}
+.track{background:#e5e3db;border-radius:4px;overflow:hidden}.track i{display:block;height:16px;background:#14725e}
+#other{background:#85765a}.options{background:#eeeee5;padding:16px;border-radius:9px;gap:15px}
+button,select{font:inherit;font-size:14px;border:1px solid #cacac0;border-radius:6px;color:inherit;padding:7px 10px;background:#fffefb;cursor:pointer;max-width:100%}
+button:hover{background:#d9e9e3}button:disabled{opacity:.5}label{gap:6px;font-weight:600;font-size:13px}input{accent-color:#156152}
+#step{width:clamp(120px,20vw,300px)}output{font-variant-numeric:tabular-nums;min-width:35px}
+.links button{font-size:13px;padding:4px 10px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0 7px}
+article{min-width:0;background:#233732;color:white;border-radius:9px;overflow:hidden}
+article p{padding:10px 12px;font-size:14px}
+article .label{font-weight:600}article .count{font-variant-numeric:tabular-nums;color:#edebde}
+canvas{width:100%;aspect-ratio:1;display:block;image-rendering:pixelated}
+.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+#delta{background:#e6efe8;border-left:3px solid #14725e;padding:12px 16px;border-radius:0 6px 6px 0}
+footer{border-top:1px solid #d4d4c8;padding:14px 0}footer p{max-width:122ch;margin-bottom:8px}a{color:#196457}
+@media(max-width:930px){.summary{grid-template-columns:1fr;gap:7px}.grid{grid-template-columns:repeat(2,1fr)}.push{margin:0}.score{grid-template-columns:103px 1fr 68px}.options{padding:9px}}
+</style>
+</head>
+<body>
+<header><div><div class="strap">Scroll Ink Brush &nbsp; / &nbsp; Correction replay</div><h1>How much does each click fix?</h1></div>
+<span class="badge">58 patches · 4 scrolls · Simulated edits</span></header>
+<section class="summary">
+ <div><h2>Share of disagreements removed</h2>
+ <div class="score"><span>Guided</span><div class="track"><i id="guide"></i></div><strong id="guidePct"></strong></div>
+ <div class="score"><span id="compTitle">Round</span><div class="track"><i id="other"></i></div><strong id="compPct"></strong></div>
+ <p class="small" id="overall"></p></div>
+ <div><p>Each tool starts with the same public ink prediction. A simulated annotator uses the released labels to locate each error and choose whether to add or remove ink. The brush only sees the prediction, draft, location and sign.</p>
+ <p class="small" style="margin-top:7px">These results measure agreement with existing annotations. Human time, true ink and model training are separate questions.</p></div>
+</section>
+<div class="row options">
+<label>Clicks<select id="policy"><option value="0">Centered</option><option value="3">Displaced</option></select></label>
+<label>Compare<select id="which"><option value="0">Round, 88 px</option><option value="1">Adaptive radius only</option></select></label>
+<label class="push">Step<input id="step" type="range" min="0" max="8" value="8"><output id="stepNo"></output></label>
+</div>
+<section>
+<div class="row"><select id="patch" aria-label="Patch"></select>
+<div class="links"><button id="loss">Weakest</button><button id="median">Median</button><button id="win">Strongest</button></div>
+<label class="push"><input type="checkbox" id="mistakes" checked> Show disagreements</label></div>
+<div class="grid">
+<article><p class="label">Published labels</p><canvas width="256" height="256" id="ref"></canvas><p class="count" id="known"></p></article>
+<article><p class="label">Prediction at 128</p><canvas width="256" height="256" id="initial"></canvas><p class="count" id="before"></p></article>
+<article><p class="label" id="name"></p><canvas width="256" height="256" id="baseline"></canvas><p class="count" id="control"></p></article>
+<article><p class="label">Guided</p><canvas width="256" height="256" id="result"></canvas><p class="count" id="after"></p></article>
+</div>
+<div class="row small key"><span><i style="background:#fffbea;border:1px solid #aaa"></i>Ink</span><span><i style="background:#101b19"></i>Background</span><span><i style="background:#737a77"></i>Unscored</span><span><i style="background:#e77d54"></i>Excess ink</span><span><i style="background:#499cc9"></i>Missed ink</span><span>Gold ring marks the latest click.</span></div>
+</section>
+<section id="delta" aria-live="polite">Loading the first patch…</section>
+<footer>
+<p>Each 1024 × 1024 native patch is sampled every fourth pixel for display. Counts use all supervised native pixels. The preview hides areas outside supervision. Coordinates refer to the upper left in the original prediction. The three shortcuts rank patches by the difference in remaining errors at step 8 under the selected policy. Median uses the lower middle patch. Each tool receives up to eight clicks on its own evolving errors. The initial error count is 6,753,642 across all patches.</p>
+<p>In a separate stress test, using the reference to pick the best of seven radii after each click changed the comparison. With displaced clicks, a variable round brush removed 64.74% and guided removed 59.58%. See BENCHMARK.md for these limits and the full set of controls.</p>
+<p>Source data from <a href="https://vesuviuschallenge.org/data" target="_blank" rel="noreferrer">Vesuvius Challenge – CT Scans of Herculaneum Papyri</a>. Giorgio Angelotti, Stephen Parsons, Sean Johnson, Elian Rafael Dal Prà, Johannes Rudolph, Paul Tafforeau, Alessandro Mirone, Paul Henderson, Hendrik Schilling, Forrest McDonald, David Josey, Youssef Nader, C. Seth Parker and W. Brent Seales. Vesuvius Challenge. Cropped, resampled, recolored and simulated edits to released predictions and labels. <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noreferrer">CC BY-NC 4.0</a>.</p>
+</footer>
+<script>
+"use strict";
+const cases=/*CASES*/;
+const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString("en-US"), put=(id,val)=>$(id).textContent=val;
+const px=256*256;
+let version=0,cache=-1,bytes;
+function methods(){return [+$("policy").value+ +$("which").value,+$("policy").value+2];}
+function choose(q){
+  const [b,g]=methods();
+  const gain=i=>cases[i].results[b].err[8]-cases[i].results[g].err[8];
+  $("patch").value=Array.from(cases.keys()).sort((i,j)=>gain(i)-gain(j))[q];update();
+}
+function panel(id,buf,plane,t,click){
+  const ctx=$(id).getContext("2d");
+  const show=$("mistakes").checked;
+  const out=ctx.createImageData(256,256);
+  for(let i=0;i<px;i++){
+    const m=buf[i]&1,y=(buf[i]>>1)&1;
+    const a=plane===-2?y:plane===-1||!t?(buf[i]>>2)&1:(buf[(1+plane)*px+i]>>(t-1))&1;
+    const wrong=show&&a!==y;
+    const color=!m?0x737a77:wrong?(a?0xe77d54:0x499cc9):a?0xfffbea:0x101b19;
+    const k=4*i;
+    out.data[k]=color>>16;out.data[k+1]=(color>>8)&255;out.data[k+2]=color&255;out.data[k+3]=255;
+  }
+  ctx.putImageData(out,0,0);
+  if(click){
+    ctx.beginPath();ctx.arc(click[0]/4,click[1]/4,5,0,Math.PI*2);
+    ctx.lineWidth=3;ctx.strokeStyle="#251900";ctx.stroke();
+    ctx.lineWidth=1.5;ctx.strokeStyle="#ffdb55";ctx.stroke();
+  }
+}
+async function update(){
+  const v=++version,t=+$("step").value,k=+$("patch").value,c=cases[k];
+  const [b,g]=methods(), labels=["Round, 88 px","Radius only"];
+  if(cache!==k){
+    const input=Uint8Array.from(atob(c.pixels),s=>s.charCodeAt(0));
+    const raw=new Uint8Array(await new Response(new Blob([input]).stream().pipeThrough(new DecompressionStream("deflate"))).arrayBuffer());
+    if(v!==version)return;
+    if(raw.length!==px*7)throw Error("Unexpected data size");
+    cache=k;bytes=raw;
+  }
+  const total=(method,i)=>cases.reduce((s,r)=>s+r.results[method].err[i],0);
+  const pct=method=>100*(1-total(method,t)/total(g,0));
+  let wins=0,losses=0;
+  for(const row of cases){
+    const d=row.results[b].err[t]-row.results[g].err[t];
+    if(d>0)wins++;if(d<0)losses++;
+  }
+  put("stepNo",t+" / 8");put("name",labels[b%3]);put("compTitle",b%3?"Radius only":"Round");
+  for(const [i,id,txt] of [[g,"guide","guidePct"],[b,"other","compPct"]]){
+    $(id).style.width=Math.max(0,pct(i))+"%";put(txt,pct(i).toFixed(2)+"%");
+  }
+  put("overall","Guided has fewer errors on "+wins+" patches, more on "+losses+" and ties on "+(cases.length-wins-losses)+".");
+  panel("ref",bytes,-2,t);panel("initial",bytes,-1,t);
+  panel("baseline",bytes,b,t,c.results[b].click[t-1]);panel("result",bytes,g,t,c.results[g].click[t-1]);
+  const errors=(m,j)=>c.results[m].err[j];
+  put("known",fmt(c.known)+" scored pixels");
+  put("before",fmt(errors(g,0))+" errors");put("control",fmt(errors(b,t))+" errors");put("after",fmt(errors(g,t))+" errors");
+  const delta=errors(b,t)-errors(g,t);
+  put("delta",c.source+" at X "+c.left+", Y "+c.top+" · "+(delta===0?"Both drafts have the same error count.":"Guided has "+fmt(Math.abs(delta))+(delta>0?" fewer":" more")+" errors than the comparison brush.")+" Both counts include any new errors from edits.");
+  $("delta").style.background=delta<0?"#f3e2d3":"#e6efe8";
+}
+cases.forEach((c,i)=>$("patch").add(new Option(c.source+" · X "+c.left+" · Y "+c.top,i)));
+$("loss").onclick=()=>choose(0);$("win").onclick=()=>choose(cases.length-1);
+$("median").onclick=()=>choose(Math.floor((cases.length-1)/2));
+for(const id of ["policy","which","patch","step","mistakes"])$(id).oninput=update;
+$("median").click();
+</script></body></html>

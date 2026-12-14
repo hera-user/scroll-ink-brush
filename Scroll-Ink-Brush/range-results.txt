@@ -1,0 +1,6 @@
+{"key": "G", "mode": "range", "x": 1024, "y": 5120, "traffic": 138417, "seconds": 1.9411216000000002, "peakRSS_KiB": 96416, "sha256": "05aa9116c739d3894618708f89974a77160038ddea7152fafc23c51d7a56b237"}
+{"key": "G", "mode": "full", "x": 1024, "y": 5120, "traffic": 9025247, "seconds": 2.5614666, "peakRSS_KiB": 107116, "sha256": "05aa9116c739d3894618708f89974a77160038ddea7152fafc23c51d7a56b237"}
+G whole SHA-256 6b6e7ec18f15c0aea5ee85d54c6bf17bd2477887567db30ce60880306cd9e5bd matched tiles 8
+{"key": "K", "mode": "full", "x": 8192, "y": 3072, "traffic": 25665160, "seconds": 3.3012856000000004, "peakRSS_KiB": 155192, "sha256": "a96093a275b11bd15b2f4a96b2fb3f4fcb496b06683e67c986965eb311774780"}
+{"key": "K", "mode": "range", "x": 8192, "y": 3072, "traffic": 148543, "seconds": 1.1423796, "peakRSS_KiB": 96700, "sha256": "a96093a275b11bd15b2f4a96b2fb3f4fcb496b06683e67c986965eb311774780"}
+K whole SHA-256 1c89e92daefbcfe21931f393f1cdc7b488e9a1d1c559e2b59eb2f730d34997aa matched tiles 17

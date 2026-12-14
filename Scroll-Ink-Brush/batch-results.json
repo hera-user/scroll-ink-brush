@@ -1,0 +1,302 @@
+[
+  {
+    "key": "G",
+    "mode": "separate",
+    "tiles": 8,
+    "protectedCount": 2393498,
+    "archives": 8,
+    "nbytes": 2176089,
+    "milliseconds": 192.91,
+    "peakKiB": 155872
+  },
+  {
+    "key": "G",
+    "mode": "overlay",
+    "tiles": 8,
+    "protectedCount": 2393498,
+    "archives": 1,
+    "nbytes": 383904,
+    "milliseconds": 481.88,
+    "peakKiB": 162856,
+    "stats": {
+      "tiles": 8,
+      "reviewed": 5995110,
+      "positive": 1916095,
+      "written": 5995110,
+      "writtenPositive": 1916095,
+      "skippedKnown": 0,
+      "skippedDisagreements": 0,
+      "supervised": 5995110
+    }
+  },
+  {
+    "key": "G",
+    "mode": "extend",
+    "tiles": 8,
+    "protectedCount": 2393498,
+    "archives": 1,
+    "nbytes": 555959,
+    "milliseconds": 530.49,
+    "peakKiB": 159000,
+    "stats": {
+      "tiles": 8,
+      "reviewed": 5995110,
+      "positive": 1916095,
+      "written": 839526,
+      "writtenPositive": 42070,
+      "skippedKnown": 5155584,
+      "skippedDisagreements": 653351,
+      "supervised": 10253951
+    }
+  },
+  {
+    "key": "G",
+    "mode": "overlay",
+    "tiles": 8,
+    "protectedCount": 2393498,
+    "archives": 1,
+    "nbytes": 383904,
+    "milliseconds": 445.53,
+    "peakKiB": 157584,
+    "stats": {
+      "tiles": 8,
+      "reviewed": 5995110,
+      "positive": 1916095,
+      "written": 5995110,
+      "writtenPositive": 1916095,
+      "skippedKnown": 0,
+      "skippedDisagreements": 0,
+      "supervised": 5995110
+    }
+  },
+  {
+    "key": "G",
+    "mode": "extend",
+    "tiles": 8,
+    "protectedCount": 2393498,
+    "archives": 1,
+    "nbytes": 555959,
+    "milliseconds": 524.29,
+    "peakKiB": 167808,
+    "stats": {
+      "tiles": 8,
+      "reviewed": 5995110,
+      "positive": 1916095,
+      "written": 839526,
+      "writtenPositive": 42070,
+      "skippedKnown": 5155584,
+      "skippedDisagreements": 653351,
+      "supervised": 10253951
+    }
+  },
+  {
+    "key": "G",
+    "mode": "separate",
+    "tiles": 8,
+    "protectedCount": 2393498,
+    "archives": 8,
+    "nbytes": 2176089,
+    "milliseconds": 240.65,
+    "peakKiB": 147748
+  },
+  {
+    "key": "G",
+    "mode": "extend",
+    "tiles": 8,
+    "protectedCount": 2393498,
+    "archives": 1,
+    "nbytes": 555959,
+    "milliseconds": 539.58,
+    "peakKiB": 152808,
+    "stats": {
+      "tiles": 8,
+      "reviewed": 5995110,
+      "positive": 1916095,
+      "written": 839526,
+      "writtenPositive": 42070,
+      "skippedKnown": 5155584,
+      "skippedDisagreements": 653351,
+      "supervised": 10253951
+    }
+  },
+  {
+    "key": "G",
+    "mode": "separate",
+    "tiles": 8,
+    "protectedCount": 2393498,
+    "archives": 8,
+    "nbytes": 2176089,
+    "milliseconds": 205.74,
+    "peakKiB": 146120
+  },
+  {
+    "key": "G",
+    "mode": "overlay",
+    "tiles": 8,
+    "protectedCount": 2393498,
+    "archives": 1,
+    "nbytes": 383904,
+    "milliseconds": 466.77,
+    "peakKiB": 163540,
+    "stats": {
+      "tiles": 8,
+      "reviewed": 5995110,
+      "positive": 1916095,
+      "written": 5995110,
+      "writtenPositive": 1916095,
+      "skippedKnown": 0,
+      "skippedDisagreements": 0,
+      "supervised": 5995110
+    }
+  },
+  {
+    "key": "J",
+    "mode": "separate",
+    "tiles": 9,
+    "protectedCount": 637713,
+    "archives": 9,
+    "nbytes": 13941089,
+    "milliseconds": 431.01,
+    "peakKiB": 150800
+  },
+  {
+    "key": "J",
+    "mode": "overlay",
+    "tiles": 9,
+    "protectedCount": 637713,
+    "archives": 1,
+    "nbytes": 1667009,
+    "milliseconds": 560.59,
+    "peakKiB": 162384,
+    "stats": {
+      "tiles": 9,
+      "reviewed": 8799471,
+      "positive": 1852668,
+      "written": 8799471,
+      "writtenPositive": 1852668,
+      "skippedKnown": 0,
+      "skippedDisagreements": 0,
+      "supervised": 8799471
+    }
+  },
+  {
+    "key": "J",
+    "mode": "extend",
+    "tiles": 9,
+    "protectedCount": 637713,
+    "archives": 1,
+    "nbytes": 2500516,
+    "milliseconds": 612.01,
+    "peakKiB": 159252,
+    "stats": {
+      "tiles": 9,
+      "reviewed": 8799471,
+      "positive": 1852668,
+      "written": 3273315,
+      "writtenPositive": 395039,
+      "skippedKnown": 5526156,
+      "skippedDisagreements": 1109094,
+      "supervised": 12044660
+    }
+  },
+  {
+    "key": "J",
+    "mode": "overlay",
+    "tiles": 9,
+    "protectedCount": 637713,
+    "archives": 1,
+    "nbytes": 1667009,
+    "milliseconds": 594.98,
+    "peakKiB": 144436,
+    "stats": {
+      "tiles": 9,
+      "reviewed": 8799471,
+      "positive": 1852668,
+      "written": 8799471,
+      "writtenPositive": 1852668,
+      "skippedKnown": 0,
+      "skippedDisagreements": 0,
+      "supervised": 8799471
+    }
+  },
+  {
+    "key": "J",
+    "mode": "extend",
+    "tiles": 9,
+    "protectedCount": 637713,
+    "archives": 1,
+    "nbytes": 2500516,
+    "milliseconds": 648.3,
+    "peakKiB": 170240,
+    "stats": {
+      "tiles": 9,
+      "reviewed": 8799471,
+      "positive": 1852668,
+      "written": 3273315,
+      "writtenPositive": 395039,
+      "skippedKnown": 5526156,
+      "skippedDisagreements": 1109094,
+      "supervised": 12044660
+    }
+  },
+  {
+    "key": "J",
+    "mode": "separate",
+    "tiles": 9,
+    "protectedCount": 637713,
+    "archives": 9,
+    "nbytes": 13941089,
+    "milliseconds": 418.45,
+    "peakKiB": 170552
+  },
+  {
+    "key": "J",
+    "mode": "extend",
+    "tiles": 9,
+    "protectedCount": 637713,
+    "archives": 1,
+    "nbytes": 2500516,
+    "milliseconds": 681.56,
+    "peakKiB": 171252,
+    "stats": {
+      "tiles": 9,
+      "reviewed": 8799471,
+      "positive": 1852668,
+      "written": 3273315,
+      "writtenPositive": 395039,
+      "skippedKnown": 5526156,
+      "skippedDisagreements": 1109094,
+      "supervised": 12044660
+    }
+  },
+  {
+    "key": "J",
+    "mode": "separate",
+    "tiles": 9,
+    "protectedCount": 637713,
+    "archives": 9,
+    "nbytes": 13941089,
+    "milliseconds": 489.93,
+    "peakKiB": 160068
+  },
+  {
+    "key": "J",
+    "mode": "overlay",
+    "tiles": 9,
+    "protectedCount": 637713,
+    "archives": 1,
+    "nbytes": 1667009,
+    "milliseconds": 594.28,
+    "peakKiB": 161540,
+    "stats": {
+      "tiles": 9,
+      "reviewed": 8799471,
+      "positive": 1852668,
+      "written": 8799471,
+      "writtenPositive": 1852668,
+      "skippedKnown": 0,
+      "skippedDisagreements": 0,
+      "supervised": 8799471
+    }
+  }
+]
