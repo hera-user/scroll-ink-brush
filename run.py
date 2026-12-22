@@ -25,20 +25,7 @@ def main():
     flags = parser.parse_args()
     if not node:
         raise SystemExit("Install Node.js 24 and make node available on PATH.")
-    version = subprocess.check_output([node, "--version"], text=True).strip()
-    if not version.startswith("v24."):
-        print("Tested with Node.js 24.24.0, found", version, flush=True)
-    if not flags.offline:
-        print("Missing data will be read from the Vesuvius Challenge public S3 bucket.", flush=True)
-    for name, program in (("demo.json", "get-demo.cjs"), ("labels.json", "get-labels.cjs")):
-        if not (src/name).is_file():
-            if flags.offline:
-                raise SystemExit("Missing " + name)
-            run(node, program)
-    run(node, "selftest.cjs")
-    run(node, "review-test.cjs")
-    run(sys.executable, "build.py")
-    print("Editor ready. Open Scroll-Ink-Brush.html in Chrome.", flush=True)
+    run(node, here / "start.cjs", *(["--offline"] if flags.offline else []))
     if not flags.evidence:
         return
     cache = here / "packets"

@@ -1,0 +1,66 @@
+[
+  {
+    "name": "H-17408-19456.bin",
+    "key": "H",
+    "x": 19456,
+    "y": 17408,
+    "scores": "5c333d904fd210539354fcfef8a6a33f154487edb45d185bf1ff7e804af1e1df",
+    "labels": "ad0b82138c01af0276d7ad2f3275ee310691aa0541465f08f6ecfe0910c87e9e",
+    "held": "5f29a9608d7301321a7be5497059af26b98fd10084425d8bece81eebd977beeb",
+    "rows": [
+      {
+        "x": 592,
+        "y": 496,
+        "t": 1,
+        "n": 52487,
+        "edits": 52487,
+        "stops": 6,
+        "gaps": 26906,
+        "visits": 4,
+        "positive": 26906,
+        "held": 25581,
+        "digest": "da0cf1e4508a019d3060ae6ed810b837bab8fb354688868754f3ad6dbdab94e1",
+        "target": "8935a869fce427072a2e27369a66ac4194259ab3cdbb64ec6fde9144599bbabc"
+      }
+    ]
+  },
+  {
+    "name": "J-14336-10240.bin",
+    "key": "J",
+    "x": 10240,
+    "y": 14336,
+    "scores": "408ce1e65c3086a5b768b50981aee6478b714ca26e5bd35f25225dc2b3642c37",
+    "labels": "f34d7d6d1169276fe1991e3cb2d412f549f346ea3cf7c0ee5ed84a6e16fbd5d1",
+    "held": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58",
+    "rows": [
+      {
+        "x": 828,
+        "y": 820,
+        "t": 0,
+        "n": 49452,
+        "edits": 49452,
+        "stops": 6,
+        "gaps": 0,
+        "visits": 0,
+        "positive": 0,
+        "held": 0,
+        "digest": "55d351bf1b759530cc37cb1a6c4161d75dabed86b619d27d5556537bf9cc59be",
+        "target": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58"
+      },
+      {
+        "x": 500,
+        "y": 732,
+        "t": 0,
+        "n": 29562,
+        "edits": 79014,
+        "stops": 11,
+        "gaps": 5354,
+        "visits": 2,
+        "positive": 0,
+        "held": 0,
+        "digest": "02b8665175d5cb3708ad6d19e90f732e91e0f22bab15a0ea4f84b189505dbaf2",
+        "target": "36a9548a0a62c4348733f68c4fdae6121b3ac463074870425077652837f9b7ff"
+      }
+    ]
+  }
+]

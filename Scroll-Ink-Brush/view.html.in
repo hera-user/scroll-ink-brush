@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://vesuvius-challenge-open-data.s3.us-east-1.amazonaws.com; img-src data: blob:; base-uri 'none'; form-action 'none'">
-<title>Scroll Ink Brush · Local annotation workbench</title>
+<title>Scroll Ink Brush</title>
 <style>
 *{box-sizing:border-box}
 :root{font:14px/1.45 "Segoe UI",Arial,sans-serif;color:#252e2a;background:#f6f4ee;--line:#d7d6cc;--green:#116054;--paper:#fffefa}
@@ -38,10 +38,14 @@ canvas{width:100%;aspect-ratio:1;cursor:crosshair;touch-action:none}
 #left{cursor:grab}.scale{position:absolute;bottom:12px;left:13px;text-align:center;color:#fff;background:#15201ec9;padding:6px 10px 7px;font:11px/1.5 Consolas,monospace;pointer-events:none;border-radius:2px}
 .scale i{display:block;border:solid white;border-width:0 1px 2px;height:5px}
 .legend{font-size:12px;flex-wrap:wrap;color:#51645d;gap:15px;padding:12px 1px}
+/* Reserve the readout even between pointer events so the canvas stays put. */
+#point{line-height:inherit;flex:none;width:40ch;max-width:100%;min-height:1lh;text-align:right}
+@media(max-width:360px){#point{min-height:2lh}}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;margin-right:4px}
 .tip{padding:12px 15px;background:#f0eadc;border-left:3px solid #c98936;border-radius:2px 6px 6px 2px;font-size:13px;min-height:46px}
 aside{border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:17px}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}
+.pair.tools{grid-template-columns:repeat(3,1fr)}
 .pair button{padding:8px 5px}aside p{margin-top:7px}aside .kicker{margin-bottom:9px}
 hr{border:0;border-top:1px solid var(--line);margin:16px 0}
 input[type=range]{width:100%;accent-color:#126055;cursor:pointer;margin:8px 0}
@@ -61,6 +65,40 @@ dialog select,dialog input{width:100%;margin:6px 0}dialog p{margin:12px 0}dialog
 #chooser{max-height:94vh;overflow-y:auto;width:min(500px,94vw)}
 #chooser .row{margin:6px 0}#chooser label{margin-top:4px}
 label input[type=checkbox]{accent-color:var(--green);vertical-align:middle}
+#practice{background:#e5f0e8;border-color:#a5c7b5;color:#0e5548}
+#practice:hover,#practice[aria-pressed=true]{background:var(--green);color:white}
+#walk{display:flex;flex-wrap:wrap;gap:4px 15px;align-items:center;margin:-4px 0 14px;padding:11px 15px;background:#e3eee5;border:1px solid #bbd3c4;border-radius:8px;color:#1a4d42}
+#feedback{margin-left:auto;font-weight:650;font-variant-numeric:tabular-nums}
+#conversion code{overflow-wrap:anywhere;user-select:all}
+#resumeBox{width:min(535px,94vw);max-height:95vh;overflow:auto}
+#resumeFile{max-width:100%;font-size:13px}
+#resumeFile::file-selector-button{background:#e7efe8;color:#095346;border:1px solid #9dbbac;padding:9px 11px;border-radius:6px;font-weight:600;cursor:pointer;margin-right:12px}
+#resumeStats{margin:14px 0 12px;padding:13px 15px;background:#e9f2ec;border-radius:8px;line-height:1.65}
+#resumeCounts{display:block}
+#resumeBox .row{flex-wrap:wrap}
+#resumeStatus{line-height:1.4;overflow-wrap:anywhere}
+@media(max-width:840px){header{flex-wrap:wrap;gap:8px}header .mark{display:none}}
+.probe{display:grid;grid-template-columns:minmax(214px,1.8fr) 1.2fr 1fr 1fr 1.1fr;padding:10px 0;margin:0 0 12px;border:1px solid #ccd8d2;border-radius:8px;background:#fffefa;gap:9px 0}
+.probe div{padding:0 12px;min-width:0;border-left:1px solid #dfe5e1;display:grid;gap:1px;align-content:start}
+.probe div:first-child{border:none}
+.probe span{font-size:11px;color:#54675e}
+.probe b{font-size:13px;color:#184a40;font-weight:600;line-height:20px}
+.probe .mono{font-size:12px;font-weight:400}
+@media(max-width:780px){
+  .probe{grid-template-columns:repeat(4,1fr)}
+  .probe div:first-child{grid-column:1/-1;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .probe div:nth-child(2){border:0}
+}
+@media(max-width:550px){
+  .probe{grid-template-columns:repeat(2,1fr)}
+  .probe div:first-child span{display:none}
+  .probe div:nth-child(4){border:0}
+}
+@media(max-width:300px){.probe b{min-height:40px;overflow-wrap:anywhere}}
+#findGaps{width:100%;margin-top:7px;background:#e6f4ee;color:#194d43}
+#gapLegend{margin:10px 0 0;padding:9px 11px;border-left:3px solid #18836c;background:#e8f2ec;color:#243b33}
+.strip{flex-wrap:wrap}
+@media(max-width:800px){.strip button{padding-inline:5px}}
 </style>
 </head>
 <body>
@@ -68,7 +106,9 @@ label input[type=checkbox]{accent-color:var(--green);vertical-align:middle}
 <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="11" fill="#12584c"/><g fill="none" stroke="#feecd3" stroke-width="1.9" stroke-linecap="round"><path d="M9 29Q8 10 22 10Q34 10 33 22Q32 32 22 32Q13 32 14 22Q15 14 22 15Q29 16 28 22Q27 28 22 27Q18 27 19 22Q19 19 23 20"/></g></svg>
 <h1>Scroll Ink Brush</h1>
 <span class="mark" id="mode">Local example</span>
-<button class="push" id="open">Choose tile</button>
+<div class="push"></div><button id="practice" aria-pressed="false" hidden>Try Trace</button>
+<button id="resume">Resume reviews</button>
+<button id="open">Choose tile</button>
 <button id="help" aria-label="Open instructions">Help</button>
 </header>
 <main>
@@ -79,22 +119,32 @@ label input[type=checkbox]{accent-color:var(--green);vertical-align:middle}
  <i class="divider"></i><button id="undo" disabled>Undo</button><button id="redo" disabled>Redo</button><button id="reset">Reset</button>
  </div>
 </div>
+<div id="walk" hidden><strong>Practice</strong><span>Drag from 1 to 2 on the right. Undo to compare. Practice edits stay out of exports.</span>
+<span id="feedback" role="status"></span></div>
 <div class="layout">
 <section>
  <div class="panes">
-  <div class="pane"><div class="strip"><button id="source" class="on">Prediction</button><button id="ct">CT</button><button id="labels">Labels</button></div>
+  <div class="pane"><div class="strip"><button id="source" class="on">Prediction</button><button id="ct">CT</button><button id="labels">Labels</button><button id="gaps" title="Unmarked edits in unlabeled areas outside published validation">Gaps</button></div>
   <div class="picture"><canvas id="left" width="1024" height="1024" aria-label="Source data, read only"></canvas><div class="scale">0.5 mm<i></i></div></div></div>
   <div class="pane"><div class="strip"><h3>Editable draft</h3><small class="push" id="changes">0 changes</small></div>
   <div class="picture"><canvas id="right" width="1024" height="1024" aria-label="Draft ink mask. Click to correct." tabindex="0"></canvas><div class="scale">0.5 mm<i></i></div></div></div>
  </div>
  <div class="control" id="ctControls" hidden><label for="depth">CT layer</label><input type="range" min="46" max="62" step="4" value="54" id="depth"><b id="plane">54</b><button id="getCT">Load plane</button></div>
- <div class="legend"><span><i style="background:#fffdf2;border:1px solid #777"></i>Draft ink</span><span><i style="background:#4ad4b0"></i>Added</span><span><i style="background:#ed915e"></i>Removed</span><span><i style="border:2px solid #4292de"></i>Reviewed</span><span><i style="background:#eac243"></i>Preview</span><span id="blocked" hidden><i></i>Validation</span><span class="mono push" id="point"></span></div>
+ <p class="small" id="gapLegend" hidden><b>Left · Candidates for Extend.</b> Mint adds ink. Orange adds a paper label. Gray shows the prediction. The map updates after each stroke. Check the area before marking it.</p>
+ <div class="legend"><span><i style="background:#fffdf2;border:1px solid #777"></i>Draft ink</span><span><i style="background:#4ad4b0"></i>Added</span><span><i style="background:#ed915e"></i>Removed</span><span><i style="background:#91d7ff;border:1px solid #6599b6"></i>Reviewed ink edge</span><span><i style="background:#164e8c"></i>Reviewed background edge</span><span><i style="background:#eac243"></i>Preview</span><span id="blocked" hidden><i></i>Validation</span></div>
+ <div class="probe" role="group" aria-label="Pixel inspection">
+  <div><span>Position and score</span><b class="mono" id="point">Hover over either image</b></div>
+  <div><span>Draft</span><b id="atDraft">—</b></div>
+  <div><span>Review</span><b id="atReview">—</b></div>
+  <div><span>Reviews only</span><b id="atOverlay">—</b></div>
+  <div><span>Extend</span><b id="atExtend">—</b></div>
+ </div>
  <div class="tip" id="status" role="status">Loading local example…</div>
 </section>
 <aside>
  <section><div class="kicker">Correct the draft</div>
  <div class="pair"><button id="ink" class="on">+ Ink</button><button id="paper">− No ink</button></div>
- <div class="pair"><button id="guided" class="on">Guided</button><button id="disk">Round</button></div>
+ <div class="pair tools"><button id="guided" class="on" title="One guided click">Guided</button><button id="trace" title="Drag with guidance from the draft at the start of the stroke">Trace</button><button id="disk" title="Round dab or drag">Round</button></div>
  <div class="row small"><label id="rlabel" for="radius">Radius cap</label><output class="mono push" id="rad">128 px</output></div>
  <input type="range" id="radius" min="4" max="224" step="4" value="128">
  <label class="small"><input type="checkbox" id="showPreview" checked> Preview before painting</label>
@@ -104,13 +154,28 @@ label input[type=checkbox]{accent-color:var(--green);vertical-align:middle}
  <div class="pair"><button id="review">Mark area</button><button id="forget">Unmark</button></div>
  <p class="small">Mark checked ink and background. Painting clears review on changed pixels.</p>
  <p><span class="tint" id="marked">0</span> <span class="small">reviewed here</span></p>
+ <div class="pair" role="group" aria-label="Inspect this tile at 8×">
+  <button id="findEdits" disabled title="Visit changes you haven’t marked, including changes inside validation areas">Find edits</button>
+  <button id="findMarks" disabled title="Visit the areas you explicitly marked">Find marks</button>
+ </div>
+ <button id="findGaps" disabled title="Visit unmarked changes outside existing labels and published validation">Find edits for Extend</button>
+ <p class="small" id="unchecked"></p>
+ <div id="visitBar" hidden>
+  <p class="small" id="lastView" aria-live="polite"></p>
+  <div class="pair">
+   <button id="backView" disabled>Previous</button>
+   <button id="nextView" disabled>Next view</button>
+  </div>
+ </div>
  <p class="small" id="reserved"></p></section>
  <hr>
  <section><label class="kicker" for="strategy">Segment export</label>
  <p class="small" id="summary"></p>
  <select id="strategy"><option value="overlay">Reviews only</option><option value="extend">Extend published labels</option></select>
+ <label class="small"><input type="checkbox" id="compact"> Smaller ZIP · same TIFFs</label>
  <button class="main" id="save" disabled>Export TIFFs ↓</button>
  <p class="small" id="exportHint"></p>
+ <p class="small" id="conversion" hidden>To build label pyramids, run this from the source folder with your ZIP in it.<br><code id="convert"></code></p>
  <p class="small" id="score"></p></section>
 </aside>
 </div>
@@ -123,6 +188,21 @@ label input[type=checkbox]{accent-color:var(--green);vertical-align:middle}
 <p>Giorgio Angelotti, Stephen Parsons, Sean Johnson, Elian Rafael Dal Prà, Johannes Rudolph, Paul Tafforeau, Alessandro Mirone, Paul Henderson, Hendrik Schilling, Forrest McDonald, David Josey, Youssef Nader, C. Seth Parker and W. Brent Seales. <em>Vesuvius Challenge – CT Scans of Herculaneum Papyri.</em> Vesuvius Challenge. <a href="https://vesuviuschallenge.org/data" target="_blank" rel="noreferrer">Data and credits</a>. The scans and annotations retain their <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noreferrer">CC BY-NC 4.0</a> terms. The example contains cropped predictions, surface layers displayed with contrast adjustment, and a crop of the released labels.</p>
 <p>This experimental tool assists correction of a model prediction. A bright area alone does not establish ink. The example compares your draft with existing human-guided labels only inside supervision. Uncertain areas should remain unreviewed. Nothing is uploaded. Keep exports separate from existing label sets and validation regions.</p>
 </details>
+<dialog id="resumeBox" aria-labelledby="resumeTitle">
+ <h2 id="resumeTitle">Resume reviews</h2>
+ <p>Choose a Brush ZIP, including a smaller ZIP, or its <b>reviews.json</b>. Preview checks the review locally and skips the TIFF images.</p>
+ <input type="file" id="resumeFile" aria-label="Review file" accept=".zip,.json">
+ <div id="resumePreview" hidden>
+  <div id="resumeStats"><strong id="resumeSource"></strong><span id="resumeCounts"></span></div>
+  <label for="resumeTile">Tile to open</label><select id="resumeTile"></select>
+  <label id="resumeIndex"><input type="checkbox" id="resumeFast" checked> Keep all reviews and load other predictions on demand</label>
+  <label id="resumeScope"><input type="checkbox" id="resumeOne"> Restore only this tile</label>
+  <p id="resumeCost" class="small"></p>
+ </div>
+ <p class="small">Only checked ink and background come back. Unreviewed pixels start from the prediction. A successful import starts a new undo history. Different work on the same tile blocks import.</p>
+ <p id="resumeStatus" role="status"></p>
+ <div class="row"><button id="resumeCancel">Cancel</button><button class="main push" id="resumeApply" disabled>Restore reviews</button></div>
+</dialog>
 <dialog id="chooser"><h2>Open a surface tile</h2><p>Drafts stay in this tab until reload or close. Switching tiles clears undo history. Export each segment separately.</p>
  <label for="which">Segment</label><select id="which"></select>
  <select id="revisit" aria-label="Jump to a reviewed tile" hidden></select>
@@ -137,18 +217,31 @@ label input[type=checkbox]{accent-color:var(--green);vertical-align:middle}
 <dialog id="info"><h2>Correct a patch</h2>
  <p><b>Start with the local example.</b> Select Labels to see the public reference. Grey marks unknown pixels. Switch to CT to scroll through five measured surface layers, four times coarser in X and Y. The publication's prediction is a separate input.</p>
  <p><b>Try a correction.</b> Choose + Ink and Guided. Click the gap around 77% across and 33% down the right image. Compare with a round stamp using Undo. Corrections change only the draft. Review is a separate decision.</p>
- <p><b>Inspect both panels.</b> Hover on the right to preview exactly which pixels one click will change. Hold Alt and scroll to adjust size. Scroll without Alt to zoom and drag the left panel to move both views. Press the zoom readout to reset. Round also supports dragging. Guided can extend to 1.75 times its base radius cap.</p>
+ <p><b>Trace a longer gap.</b> Choose Trace, then drag on the right along a missing stroke. Choose − No ink to remove a spurious mark. Each dab uses the draft as it was when you started dragging. Yellow previews the first dab. One Undo restores the entire stroke. Check narrow gaps and edges before marking an area.</p>
+ <p><b>Inspect both panels.</b> Hold Alt and scroll to adjust size. Scroll without Alt to zoom and drag the left panel to move both views. Press the zoom readout to reset. Round also supports dragging. Guided and Trace can extend to 1.75 times the base radius cap.</p>
  <p><b>Find a patch.</b> Choose tile shows the wider prediction, with your selection in gold. Click the overview to select a different patch. Only Fetch tile replaces your current draft. The example segment includes its overview offline.</p>
+ <p><b>Practice first.</b> On the local example, Try Trace starts an isolated exercise on the original prediction. Exit practice discards those strokes and restores your previous draft, history and reviews. The guide is illustrative. Agreement with a released label cannot establish that the stroke is ink.</p>
  <p><b>Review deliberately.</b> Mark only rectangles whose foreground and background you have checked. Unmark uncertain parts. Purple stripes identify protected validation pixels. Some segments have no published validation mask. Check your own split.</p>
  <p><b>Accumulate tiles.</b> Drafts and marks are kept in this tab. The overview outlines reviewed tiles in green. Jump to a reviewed tile and fetch it again to resume. Undo resets when you switch. Export includes all reviewed tiles of the active segment.</p>
+ <p><b>Find edits for Extend.</b> Visit unmarked changes that could fill gaps in the published labels. The Gaps layer on the left highlights only those candidates. Mint means adding ink and orange means labeling paper. Check the reference or CT as needed. There is no published validation mask on some surfaces. Check your split before use.</p>
+ <p>A visit leaves every mark and the export mode alone. Mark area checks an entire rectangle, including unchanged pixels. Only mark an area you have inspected. Extend keeps existing labels. Reviews only also accepts checked changes over existing labels.</p>
+ <p><b>Find edits.</b> See every unmarked change on the current tile at 8×. This includes additions, erasures and changes inside protected validation areas. A visit never marks a pixel. Use Mark area only after checking the entire rectangle. Validation pixels remain protected.</p>
+ <p><b>Find marks.</b> Visit the pixels you have already marked, including unchanged ones. Next view and Previous move both panels. The zoom number fits the whole tile. Editing restarts the order. Try Trace disables both controls.</p>
+ <p><b>Check a pixel.</b> Hover over either image. The right draft uses light blue for reviewed ink edges and dark blue for reviewed background edges. The readout shows your current draft and what each export would supervise here. Gold is a temporary painting preview. Unknown means no supervision. Extend keeps published labels, even when your review differs. Validation stays protected. A file still needs a writable review somewhere in the segment.</p>
  <p><b>Choose an export.</b> Reviews only makes a separate overlay. Extend published labels preserves existing supervised pixels and any published validation mask, then adds your reviews only in unprotected gaps. Both ZIPs include reviews.json for offline merging. Always extract to a fresh folder.</p>
+ <p><b>Continue later.</b> Export first. Resume reviews accepts this editor's ZIP or reviews.json, verifies checked pixels against the matching surface, and rebuilds the rest from the prediction. Unmarked edits and undo history are absent. The default keeps the whole review. Where an independent source hash is available, other prediction images load when opened. Restore only this tile leaves the others out of the new file. To keep different work on a tile, open a fresh tab. For deliberate merges use the separate join command.</p>
  <p class="small">This tab does not save edits on close. Remote tiles need a connection. The local example works offline.</p>
  <button id="closeHelp" class="main">Back to the brush</button>
 </dialog>
 <script>/*BRUSH*/</script>
+<script>/*TRACE*/</script>
 <script>/*FILES*/</script>
 <script>/*REVIEWS*/</script>
+<script>const InkPredictionIndex=/*PREDICTIONS*/;</script>
+<script>/*RESUME*/</script>
 <script>const catalog=/*CATALOG*/; const demo=/*DEMO*/; const atlas=/*LABELS*/;</script>
+<script>/*NAVIGATION*/</script>
 <script>/*APP*/</script>
+<script>/*RESUME_UI*/</script>
 </body>
 </html>

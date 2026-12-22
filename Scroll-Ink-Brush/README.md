@@ -8,6 +8,8 @@ The [second test](BENCHMARK.md#second-test-on-six-more-segments) checked 72 addi
 
 ## Try the included example
 
+For a short drag exercise, click **Try Trace** and follow the numbered guide. **Exit practice** discards the exercise and restores any earlier draft and reviews. See the [Trace study](../Trace/README.md). The following steps use regular editing mode.
+
 Open `Scroll-Ink-Brush.html` in current desktop Chrome. The first example runs offline. The English interface is intended for the scroll annotation community.
 
 1. On PHerc. 139 w041, **Labels** on the left shows the published reference. White denotes ink, dark denotes background and grey denotes unknown. The right panel starts from the April prediction thresholded at 128.
@@ -22,9 +24,11 @@ The example is for practicing the controls. A prediction, visual resemblance or 
 
 **Choose tile** shows the wider prediction with a gold locator. Click it or enter a zero-based column and row. For other segments, **Load overview** requests the published JPEG on demand. Edge strips shorter than a full tile are unavailable. The selector clamps clicks in those strips to the last complete tile. **Fetch tile** replaces the draft and reads a 16 KiB header and just one compressed 1024 × 1024 tile.
 
-Eight fixed segments are in [catalog.json](catalog.json). Remote tiles open in Prediction view. Select **Labels** to reveal released labels where they exist. **CT → Load plane** reads four 16 KiB ranges for one plane of the level-2 surface volume. Only depths 46, 50, 54, 58 and 62 are exposed. The byte count below the editor covers the current tile and its CT reads. The chooser reports overview bytes separately.
+Eight fixed segments are in [catalog.json](catalog.json). Remote tiles open in Prediction view. Select **Labels** to reveal released labels where they exist. **CT → Load plane** reads four 16 KiB ranges for one plane of the level-2 surface volume. Only depths 46, 50, 54, 58 and 62 are exposed. The byte count below the editor covers the last tile fetch or full import and any subsequent CT reads on the open tile. The chooser reports overview bytes separately.
 
 Your draft and review marks survive tile changes in this tab. The undo stack resets at each switch. A green outline in the overview marks a reviewed tile. **Jump to a reviewed tile** sets the column and row, then **Fetch tile** reopens it. Use **Local example** to reopen the example offline. Reopening any other tile needs its original prediction again. Export before closing or refreshing the tab.
+
+In a fresh tab, use **Resume reviews** with an unchanged export ZIP or `reviews.json`. [Read how this restores checked pixels](../Resume/README.md). Unreviewed changes and the old undo stack cannot be recovered from the review record. If work already exists on the same tile, the editor accepts an identical review and refuses a different one. Use separate tabs for comparisons.
 
 All these requests go directly to the [public data bucket](https://vesuviuschallenge.org/data) without credentials. The editor sends no corrections or annotations. Selecting a remote area reveals the requested public object and byte ranges to the host. A source version change, failed byte range, missing network or browser restriction can block remote loading. Return to **Local example** to work offline.
 
@@ -55,7 +59,7 @@ The names follow the [official iterative labeling tutorial](https://vesuviuschal
 uv run --extra models python -m vesuvius.ink_detection.preprocessing.create_label_zarrs /path/to/isolated/export-root
 ```
 
-The full conversion and training pipeline have not been run here. See [verification scope](BENCHMARK.md#verification-scope) for the exact checks performed.
+For the optional [OME-Zarr converter](../Brush-to-Zarr/README.md), keep the ZIP intact. It creates six levels for each exported mask. Full native loading and model training remain unverified. See the [original verification scope](BENCHMARK.md#verification-scope).
 
 ## Rebuild and verify
 
@@ -73,7 +77,7 @@ The first command validates the original masks and writes the standalone editor 
 
 ## Review and credit
 
-Start code review with [brush.js](brush.js) for the function that decides where to paint, [tiles.js](tiles.js) for reads and file encoding, [reviews.js](reviews.js) for review and merge rules, and [app.js](app.js) for interaction. The same brush runs in the benchmark. [replay.cjs](replay.cjs) contains the simulated annotator. This is an independent AI-assisted research prototype. Human use and review are separate steps.
+The editor uses [stroke.js](../Trace/stroke.js) and [trace.js](../Trace/trace.js) for brush strokes, [tiles.js](tiles.js) for reads and file encoding, [reviews.js](reviews.js) for review and merge rules, and [app.js](app.js) for interaction. [brush.js](brush.js) and [replay.cjs](replay.cjs) preserve the exact original click experiment. The [example check](../Trace/smoke.cjs) compares both implementations for Guided and Round. This is an independent AI-assisted research prototype.
 
 Giorgio Angelotti, Stephen Parsons, Sean Johnson, Elian Rafael Dal Prà, Johannes Rudolph, Paul Tafforeau, Alessandro Mirone, Paul Henderson, Hendrik Schilling, Forrest McDonald, David Josey, Youssef Nader, C. Seth Parker, W. Brent Seales. *Vesuvius Challenge – CT Scans of Herculaneum Papyri.* Vesuvius Challenge. See the [data credits](https://vesuviuschallenge.org/data). The examples use published predictions, labels, supervision and CT data. Crops, binary conversions, resampling, color overlays and simulated edits are identified above and in the benchmark. The data retain their [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) terms unless an asset states otherwise.
 

@@ -1,0 +1,7 @@
+10 tiles 5 seconds
+20 tiles 10 seconds
+30 tiles 14 seconds
+40 tiles 18 seconds
+50 tiles 21 seconds
+60 tiles 26 seconds
+{"tiles":67,"rows":1072,"local":13866566,"methods":[["guidedClick",128],["diskClick",88],["guided",128],["guided",80],["guided",56],["adaptive",88],["disk",48],["oracle",0]],"seconds":28.171619000000003,"peakKiB":149000}

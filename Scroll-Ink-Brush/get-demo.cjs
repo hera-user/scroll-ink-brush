@@ -5,21 +5,36 @@ const fs=require("node:fs"),path=require("node:path"),z=require("node:zlib");
 const assert=require("node:assert/strict");
 const {index,square,sha}=require("./prepare.cjs"), files=require("./tiles.js");
 const {demo}=require("./manifest.json"),s=require("./catalog.json").B;
+const {setTimeout:wait}=require("node:timers/promises");
+const temporary=new Set(["ECONNRESET","ETIMEDOUT","EAI_AGAIN","UND_ERR_CONNECT_TIMEOUT","UND_ERR_SOCKET"]);
+
+// Retry just the interrupted tile, CT plane or overview. Leave source checks intact.
+async function readPart(label,read) {
+  for(let attempt=0; ; attempt++) {
+    try { return await read(); }
+    catch(error) {
+      const code=error.cause?.code ?? error.code;
+      if(attempt>=2 || !(temporary.has(code) || error.name==="TimeoutError"))throw error;
+      console.error("Retrying",label,"after",code ?? error.name);
+      await wait(500 * 2**attempt);
+    }
+  }
+}
 function pack(bytes,expected) {
   assert.equal(sha(bytes),expected,"The example's source data changed");
   return z.deflateSync(bytes,{level:7}).toString("base64");
 }
 async function download() {
   const x=s.defaultX,y=s.defaultY;
-  const {p}=await files.tile(s,x,y);
+  const {p}=await readPart("prediction",()=>files.tile(s,x,y));
   const ink=square(await index("B","inklabels"),y,x);
   const mask=square(await index("B","supervision"),y,x);
   const ref=Uint8Array.from(mask,(m,i)=>m*(1+ink[i]));
   const ct={};
   for(const [k,digest] of Object.entries(demo.ct)){
-    ct[k]=pack(await files.layer(s,x,y,Number(k)),digest);
+    ct[k]=pack(await readPart("CT "+k,()=>files.layer(s,x,y,Number(k))),digest);
   }
-  const overview=Buffer.from(await files.overview(s)).toString("base64");
+  const overview=Buffer.from(await readPart("overview",()=>files.overview(s))).toString("base64");
   return {p:pack(p,demo.p),ref:pack(ref,demo.ref),ct,sha:demo.p,overview};
 }
 if(require.main===module) {

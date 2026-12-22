@@ -1,31 +1,61 @@
 # Scroll Ink Brush
 
-Correct a released ink prediction beside its published labels or the underlying CT, then export only the areas you reviewed. A connected brush adapts its reach to the prediction and the nearby edge of the requested class. The alternative round brush remains useful near difficult boundaries. Review is a separate step. The tool can combine marked regions across a surface and preserve the published validation mask.
+Correct an ink prediction with a click or a stroke. Compare the draft with published labels and five CT layers, then export the ink **and** background you actually reviewed. The editor runs locally in Chrome on eight published Vesuvius Challenge surfaces.
 
-## Try it locally
+## Try one stroke on PHerc. 139
 
-Use Python 3.12, Node.js 24 and a current desktop Chrome. Extract the full package to a new folder. From the folder containing this README, run
+Download the source, unzip it and run this command from the folder containing `start.cjs`. Use [Node.js 24](https://nodejs.org/). No extra packages or GPU are needed.
 
 ```sh
-python run.py
+node start.cjs
 ```
 
-The first build reads small, version-checked public data objects and TIFF/CT byte ranges from [Vesuvius Challenge](https://vesuviuschallenge.org/data). It requires no third-party Python or Node packages. It creates a local **Scroll-Ink-Brush.html** file. Open it in Chrome. Nothing is uploaded. To rebuild without fetching data, run `python run.py --offline` after the first successful build.
+This reads selected ranges of [public Vesuvius Challenge data](https://vesuviuschallenge.org/data), checks the decoded pixels and builds **Scroll-Ink-Brush.html**. Open that file in Chrome. The example works offline and the editor does not upload your work. Use `node start.cjs --offline` for a cached rebuild.
 
-1. On PHerc. 139 w041, look at the missing diagonal about three quarters across the right panel and one third down. Hover to preview a correction. Try **+ Ink** with **Guided** near X 7956, Y 7508.
-2. Use **Undo** and try **Round** in the same spot. Compare each result with the published labels on the left. Check **Prediction** and **CT**. Neither the model nor the label guarantees that a particular mark is ink.
-3. For real annotation, mark only areas you have personally checked. Never train on exercise marks. Read the [editing guide](Scroll-Ink-Brush/README.md) and [export instructions](Scroll-Ink-Brush/BATCH.md) before using any results.
+1. Click **Try Trace**. The left panel shows released labels. The right panel shows the model's draft. There is a gap in the white diagonal.
+2. On the right, drag from **1** down to **2**. Green shows added ink. The count above the panels measures agreement with the released labels. The result depends on your path. A label can be wrong.
+3. Click **Undo**. Compare with **Round**, or switch to **CT** to inspect a coarser view of the underlying surface. **Exit practice** discards the exercise and restores your earlier draft and reviews.
 
-## Inspect the evidence
+## Find edits that could add labels
+
+Choose **Find edits for Extend** to visit changed pixels that still need review and fall outside existing labels and published validation. **Gaps** highlights them on the left. Compare with CT before marking an area. A visit never approves a label. **Find edits** covers all unmarked changes, and **Find marks** revisits reviewed regions.
+
+See [two examples, checks and limits](Navigation/README.md). This update also retries interrupted demo reads and loads the large PHerc. 1667 overview in two bounded requests.
+
+## Make a review
+
+[Guided, Trace and Round](Trace/README.md) change the draft. Only use **Mark area** after checking both ink and background. Unmark uncertain regions. New edits clear the review flag on changed pixels. Published validation pixels are protected. Some surfaces have no published validation mask, so check the split before training.
+
+**Export TIFFs** saves a ZIP per segment. Use **Reviews only** for a separate overlay. **Extend published labels** fills eligible gaps and keeps existing labels. See the [editing guide](Scroll-Ink-Brush/README.md) and [batch and merge instructions](Scroll-Ink-Brush/BATCH.md). Export before closing or reloading the tab.
+
+To continue in a new tab, choose **Resume reviews** and select your ZIP or its `reviews.json`. Preview the counts and choose a starting tile. You can restore the whole segment or just that tile. Only the checked areas return. Keep the original file until you have inspected the result. See the [resume guide and measurements](Resume/README.md).
+
+For six-level OME-Zarr v2 labels, run the following with Python 3.12. Replace `my-export.zip` with your downloaded ZIP and use a fresh destination. The [conversion guide](Brush-to-Zarr/README.md) explains the files and how to match them to the corresponding surface volume.
+
+```sh
+python Brush-to-Zarr/ink_pyramid.py my-export.zip new-labels
+```
+
+To test the full path without making a review, run `python check_export.py` after building the editor. It makes a temporary scripted edit, verifies the ZIP and 45 decoded chunks, then discards the test labels. Never train on practice or scripted marks.
+
+## Check the results
+
+| Experiment | What was measured | Important limit |
+| --- | --- | --- |
+| [Guided clicks](Scroll-Ink-Brush/BENCHMARK.md) | After up to eight simulated clicks on 58 patches, Guided removed 68.21% of the initial disagreements, adaptive disk 63.68% and fixed disk 49.51%. | The reference helped choose where to click. Results weaken with displaced clicks. |
+| [Trace](Trace/README.md) | On 67 new patches from six further segments, up to eight centered drags removed 67.50% with Trace and 65.83% with adaptive round. Displaced drags removed 64.23% and 62.18%. | Adaptive round led after one and four gestures. A reference-selected radius won after eight. These three scrolls were already represented in calibration. |
+| [ZIP to OME-Zarr](Brush-to-Zarr/README.md) | Two extended segments took 1.58 and 2.07 seconds with zero-plane reuse versus 10.20 and 11.53 seconds with whole-chunk compression in the same Python writer. | Output grew about 3%. The native converter was not timed. |
+
+The optional evidence viewer uses the original click experiment. It can show displaced clicks and weak examples. Run the command below with Node.js 24 and Python 3.12, then open **Brush-Evidence.html**.
 
 ```sh
 python run.py --evidence
 ```
 
-This also retrieves the 58 original benchmark patches and masks if absent, verifies the inputs and builds **Brush-Evidence.html**. Run it with `--offline` after the first build to replay only cached packets. Both commands regenerate their named outputs in place. They do not touch a downloaded review ZIP.
-
-With up to eight reference-guided simulated clicks per patch, Guided removed 68.21% of initial disagreements with the released labels, an adaptive disk removed 63.68% and a fixed disk removed 49.51%. Off-center clicks reduce the advantage. A round brush with an oracle choosing the radius can win. In the viewer, try **Displaced** and **Weakest**. The [study](Scroll-Ink-Brush/BENCHMARK.md) includes the additional 72-patch experiment, alternatives, caveats and failure cases. The experiment does not measure human effort or model training gains.
+This checks or fetches the 58 original patches. Add `--offline` to use only the cache. `python run.py` continues to build just the editor. Builds replace their named HTML and result files in place. Keep your review ZIPs separate.
 
 ## Scope and credit
 
-This independent project used AI assistance. It works on eight pinned surfaces. The source package contains code, provenance, methods and measured results. It contains no scan tiles or masks. The scripts retrieve data separately. Please read the [full credit and data terms](Scroll-Ink-Brush/README.md#review-and-credit) for *Vesuvius Challenge – CT Scans of Herculaneum Papyri*. The dataset retains the [organizers' terms](https://vesuviuschallenge.org/data), normally CC BY-NC 4.0. A code license does not relicense the data.
+The [original release](https://github.com/hera-user/scroll-ink-brush/tree/beaf64bf92e17d0e2b172967066f8e2ffe35eef8) contains Guided clicks and TIFF review export. Trace, practice, navigation, the independent converter and resume support came later. The measurements use scripted inputs. No human time saving, model improvement or new reading is established.
+
+This independent AI-assisted project supplies [MIT-licensed code](LICENSE), methods and measurements. Data are fetched separately. See the [credits and usage terms](Scroll-Ink-Brush/README.md#review-and-credit) for *Vesuvius Challenge – CT Scans of Herculaneum Papyri*. The [organizers' data terms](https://vesuviuschallenge.org/data), normally CC BY-NC 4.0, still apply to the data and their derivatives.

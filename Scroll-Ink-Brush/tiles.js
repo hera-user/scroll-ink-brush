@@ -33,11 +33,14 @@ const InkFiles = (() => {
     const hash=new Uint8Array(await crypto.subtle.digest("SHA-256",bytes));
     return Array.from(hash,b=>b.toString(16).padStart(2,"0")).join("");
   }
-  async function range(key,start,n,etag){
+  const maxRange=1200000;
+  async function range(key,start,n,etag,signal){
     check(/^PHerc[\w]+\/segments\/[A-Za-z0-9._/-]+$/.test(key)&&!key.includes(".."));
-    check(Number.isSafeInteger(start) && start>=0 && n>0 && n<=1200000);
+    check(Number.isSafeInteger(start) && start>=0 && n>0 && n<=maxRange);
+    const timeout=AbortSignal.timeout(25000);
     const r=await fetch(base+key,{headers:{Range:"bytes="+start+"-"+(start+n-1)},
-      credentials:"omit",referrerPolicy:"no-referrer",redirect:"error",signal:AbortSignal.timeout(25000)});
+      credentials:"omit",referrerPolicy:"no-referrer",redirect:"error",
+      signal:signal?AbortSignal.any([timeout,signal]):timeout});
     if(r.status!==206 || Number(r.headers.get("Content-Length"))!==n ||
        (etag && r.headers.get("ETag")!==etag)){
       if(r.body)await r.body.cancel();
@@ -82,8 +85,13 @@ const InkFiles = (() => {
   }
   async function overview(source,local){
     const n=source.overviewBytes;
-    check(n>0 && n<=2000000);
-    const b=local??await range(source.overview,0,n);
+    check(Number.isSafeInteger(n) && n>0 && n<=2000000);
+    // The w029 overview exceeds one allowed range. Keep the same per-read limit.
+    let b=local;
+    if(b==null){
+      b=await range(source.overview,0,Math.min(n,maxRange));
+      if(n>maxRange)b=concat([b,await range(source.overview,maxRange,n-maxRange)]);
+    }
     check(b.length===n && await digest(b)===source.overviewSHA256,"Overview changed");
     return b;
   }
@@ -127,22 +135,41 @@ const InkFiles = (() => {
     for(let j=0;j<8;j++)x=(x>>>1)^((x&1)?0xedb88320:0);
     return x;
   });
-  function zip(files){
+  function crc32(data){
+    let crc=0xffffffff;
+    for(const b of data)crc=(crc>>>8)^table[(crc^b)&255];
+    return (~crc)>>>0;
+  }
+  // ZIP method 8 wraps only the TIFFs. A sparse label TIFF can contain the
+  // same deflated blank tile hundreds of times. Leave review JSON stored.
+  async function compactZip(files){
+    const packed=new Map();
+    for(const [name,data] of files){
+      if(!name.endsWith(".tif"))continue;
+      let codec;
+      try{codec=new CompressionStream("deflate-raw");}
+      catch{throw Error("Compact ZIP is unavailable. Clear Smaller ZIP and export again.");}
+      const body=await stream(data,codec,data.length+65536);
+      if(body.length<data.length)packed.set(name,body);
+    }
+    return zip(files,packed);
+  }
+  function zip(files,packed=null){
     const local=[],central=[];
     let offset=0;
     for(const [name,data] of files){
-      let crc=0xffffffff;
-      for(const b of data)crc=(crc>>>8)^table[(crc^b)&255];
+      const body=packed?.get(name)??data;
+      const crc=crc32(data);
       const fn=enc.encode(name);
       for(const c of [false,true]){
         const h=new Uint8Array(c?46:30),v=new DataView(h.buffer);
         const z=c?2:0,w=(a,n)=>v.setUint16(a+z,n,true),l=(a,n)=>v.setUint32(a+z,n,true);
         v.setUint32(0,c?0x02014b50:0x04034b50,true);
         if(c)v.setUint16(4,20,true);
-        w(4,20);w(6,2048);w(12,33);l(14,~crc);l(18,data.length);l(22,data.length);w(26,fn.length);
-        if(c){l(40,offset);central.push(h,fn);}else local.push(h,fn,data);
+        w(4,20);w(6,2048);w(8,body===data?0:8);w(12,33);l(14,crc);l(18,body.length);l(22,data.length);w(26,fn.length);
+        if(c){l(40,offset);central.push(h,fn);}else local.push(h,fn,body);
       }
-      offset+=30+fn.length+data.length;
+      offset+=30+fn.length+body.length;
     }
     const dir=concat(central),footer=new Uint8Array(22),u=new DataView(footer.buffer);
     u.setUint32(0,0x06054b50,true);u.setUint16(8,files.length,true);u.setUint16(10,files.length,true);
@@ -177,6 +204,6 @@ const InkFiles = (() => {
     files.push([id+"/annotation.json",enc.encode(JSON.stringify(meta,null,2))]);
     return zip(files);
   }
-  return {range,tileEntry,tile,layer,overview,exportPatch,inflate,deflate,digest,base,tiled,zip};
+  return {range,tileEntry,tile,layer,overview,exportPatch,inflate,deflate,digest,base,tiled,zip,compactZip,crc32};
 })();
 if(typeof module!=="undefined")module.exports=InkFiles;

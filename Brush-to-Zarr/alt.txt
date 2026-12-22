@@ -1,0 +1,8 @@
+G-extend 00c12d89ecbb71c93c7b14df6e55bd70c1dc53bd937dbc81e01c8a063de1f94e
+fast min/mean/median/max s 5.6402 5.9315 5.758 6.3963 bytes 7821865 vs whole % 326.57 peak KiB median 27500 eligible False
+copy min/mean/median/max s 5.3112 5.7893 5.8765 6.1804 bytes 1833653 vs whole % 0.0 peak KiB median 27676 eligible False
+middle min/mean/median/max s 1.7676 2.409 1.7969 3.6625 bytes 1888857 vs whole % 3.01 peak KiB median 27504 eligible True
+J-extend 8f68b589997cd53e632bde0efa50fd4132cbfcc3e7166bd9bb193efabcca76be
+fast min/mean/median/max s 5.9101 7.8046 7.0738 10.43 bytes 8432473 vs whole % 325.79 peak KiB median 27976 eligible False
+copy min/mean/median/max s 6.6125 9.8924 11.478 11.5866 bytes 1980421 vs whole % 0.0 peak KiB median 28108 eligible False
+middle min/mean/median/max s 1.9283 2.5241 2.0299 3.6139 bytes 2040253 vs whole % 3.02 peak KiB median 27940 eligible True

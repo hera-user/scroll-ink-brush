@@ -1,0 +1,2 @@
+# The reproduction scripts compare exact bytes, including line endings.
+* -text

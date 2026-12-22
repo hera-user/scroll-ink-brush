@@ -1,0 +1,68 @@
+CENTERED
+Against adaptive 88
+after 1 wins/ties/losses 21 2 44 pooled net errors avoided -449829 median gain (pp) among 66 nonzero tiles -3.322
+after 4 wins/ties/losses 39 1 27 pooled net errors avoided -203354 median gain (pp) among 66 nonzero tiles 1.519
+after 8 wins/ties/losses 46 1 20 pooled net errors avoided 139513 median gain (pp) among 66 nonzero tiles 3.168
+  PHerc0139 19 patches, net saved 18271 or 0.638 pp
+  PHerc1667 24 patches, net saved 62001 or 2.655 pp
+  PHercParis4 24 patches, net saved 59241 or 1.890 pp
+  T 7 patches, net saved 28597 or 2.336 pp
+  U 12 patches, net saved -10326 or -0.629 pp
+  V 12 patches, net saved 29939 or 1.979 pp
+  W 12 patches, net saved 32062 or 3.900 pp
+  X 12 patches, net saved 26637 or 1.443 pp
+  Y 12 patches, net saved 32604 or 2.531 pp
+Best and worst differences 20207 -19987
+Total saved excluding single best patch 119306
+guided corrected 6165874 new 540468 share correct among supervised changes 0.91941
+adaptive corrected 6455625 new 969732 share correct among supervised changes 0.86940
+Against disk 48
+after 1 wins/ties/losses 59 2 6 pooled net errors avoided 353749 median gain (pp) among 66 nonzero tiles 3.589
+after 4 wins/ties/losses 63 1 3 pooled net errors avoided 611363 median gain (pp) among 66 nonzero tiles 7.247
+after 8 wins/ties/losses 61 1 5 pooled net errors avoided 654378 median gain (pp) among 66 nonzero tiles 6.425
+Against guidedClick 128
+after 1 wins/ties/losses 22 3 42 pooled net errors avoided -502404 median gain (pp) among 66 nonzero tiles -3.227
+after 4 wins/ties/losses 35 1 31 pooled net errors avoided -257861 median gain (pp) among 66 nonzero tiles 1.164
+after 8 wins/ties/losses 40 1 26 pooled net errors avoided 136807 median gain (pp) among 66 nonzero tiles 3.576
+Against guided 80
+after 1 wins/ties/losses 15 3 49 pooled net errors avoided -538937 median gain (pp) among 66 nonzero tiles -5.353
+after 4 wins/ties/losses 29 1 37 pooled net errors avoided -453711 median gain (pp) among 66 nonzero tiles -1.494
+after 8 wins/ties/losses 34 1 32 pooled net errors avoided -151483 median gain (pp) among 66 nonzero tiles 0.170
+Against oracle 0
+after 1 wins/ties/losses 10 3 54 pooled net errors avoided -885386 median gain (pp) among 66 nonzero tiles -5.448
+after 4 wins/ties/losses 16 1 50 pooled net errors avoided -890140 median gain (pp) among 66 nonzero tiles -4.615
+after 8 wins/ties/losses 16 1 50 pooled net errors avoided -557730 median gain (pp) among 66 nonzero tiles -4.528
+DISPLACED
+Against adaptive 88
+after 1 wins/ties/losses 19 2 46 pooled net errors avoided -338866 median gain (pp) among 66 nonzero tiles -2.679
+after 4 wins/ties/losses 41 1 25 pooled net errors avoided -91545 median gain (pp) among 66 nonzero tiles 1.604
+after 8 wins/ties/losses 45 1 21 pooled net errors avoided 170855 median gain (pp) among 66 nonzero tiles 3.823
+  PHerc0139 19 patches, net saved 33740 or 1.178 pp
+  PHerc1667 24 patches, net saved 52089 or 2.231 pp
+  PHercParis4 24 patches, net saved 85026 or 2.713 pp
+  T 7 patches, net saved 24378 or 1.991 pp
+  U 12 patches, net saved 9362 or 0.571 pp
+  V 12 patches, net saved 16344 or 1.080 pp
+  W 12 patches, net saved 35745 or 4.348 pp
+  X 12 patches, net saved 47535 or 2.576 pp
+  Y 12 patches, net saved 37491 or 2.910 pp
+Best and worst differences 27563 -38694
+Total saved excluding single best patch 143292
+guided corrected 5930666 new 578038 share correct among supervised changes 0.91119
+adaptive corrected 6121233 new 939460 share correct among supervised changes 0.86695
+Against disk 48
+after 1 wins/ties/losses 61 2 4 pooled net errors avoided 298055 median gain (pp) among 66 nonzero tiles 3.302
+after 4 wins/ties/losses 60 1 6 pooled net errors avoided 571054 median gain (pp) among 66 nonzero tiles 6.185
+after 8 wins/ties/losses 57 1 9 pooled net errors avoided 540854 median gain (pp) among 66 nonzero tiles 6.327
+Against guidedClick 128
+after 1 wins/ties/losses 41 2 24 pooled net errors avoided 40269 median gain (pp) among 66 nonzero tiles 2.193
+after 4 wins/ties/losses 54 1 12 pooled net errors avoided 669809 median gain (pp) among 66 nonzero tiles 10.039
+after 8 wins/ties/losses 63 1 3 pooled net errors avoided 1097749 median gain (pp) among 66 nonzero tiles 14.620
+Against guided 80
+after 1 wins/ties/losses 9 2 56 pooled net errors avoided -419358 median gain (pp) among 66 nonzero tiles -4.100
+after 4 wins/ties/losses 27 1 39 pooled net errors avoided -367747 median gain (pp) among 66 nonzero tiles -1.350
+after 8 wins/ties/losses 31 1 35 pooled net errors avoided -146495 median gain (pp) among 66 nonzero tiles -0.319
+Against oracle 0
+after 1 wins/ties/losses 13 2 52 pooled net errors avoided -751726 median gain (pp) among 66 nonzero tiles -6.663
+after 4 wins/ties/losses 9 1 57 pooled net errors avoided -757929 median gain (pp) among 66 nonzero tiles -5.465
+after 8 wins/ties/losses 13 1 53 pooled net errors avoided -535392 median gain (pp) among 66 nonzero tiles -3.272

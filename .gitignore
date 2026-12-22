@@ -10,3 +10,18 @@
 *.tif
 *.tiff
 __pycache__/
+
+# Retain aggregate measurement logs. Keep downloaded study packets local.
+!/Brush-to-Zarr/perf.jsonl
+!/Brush-to-Zarr/alt.jsonl
+!/Resume/cached.jsonl
+!/Resume/live.jsonl
+/resume-cache/
+/trace-run/
+/trace-check/
+/first/
+/second/
+/results/
+/new-labels/
+*.zarr/
+*.html

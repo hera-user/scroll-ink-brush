@@ -1,0 +1,13 @@
+{
+  "name": "ink-pyramid-optional-interop-test",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "zarrita": "0.7.7",
+    "@zarrita/storage": "0.2.1",
+    "unzipit": "2.1.1",
+    "reference-spec-reader": "0.2.0",
+    "numcodecs": "0.3.2",
+    "fflate": "0.8.2"
+  }
+}

@@ -1,0 +1,4 @@
+B-trace positions 1502592000 slab c6bfa66585fd2fac supervised 3057 removed 0 channels 2
+G-extend positions 353239200 slab 176e5f40d6072dfd supervised 8815 removed 7569 channels 3
+J-extend positions 2240467200 slab e733751396e23c55 supervised 8047 removed 8337 channels 3
+Pinned converter streaming loop, discovery and flat pre-tensor samples passed. Pillow/NumPy adapters only.

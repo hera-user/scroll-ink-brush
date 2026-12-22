@@ -1,0 +1,8 @@
+test_compression (__main__.Test.test_compression) ... ok
+test_edges (__main__.Test.test_edges) ... ok
+test_refusal (__main__.Test.test_refusal) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 4.930s
+
+OK

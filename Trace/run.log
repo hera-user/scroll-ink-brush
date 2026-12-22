@@ -1,0 +1,14 @@
+10 tiles processed in 5 s
+20 tiles processed in 9 s
+30 tiles processed in 13 s
+40 tiles processed in 17 s
+50 tiles processed in 22 s
+60 tiles processed in 26 s
+70 tiles processed in 31 s
+80 tiles processed in 35 s
+90 tiles processed in 39 s
+100 tiles processed in 44 s
+110 tiles processed in 48 s
+120 tiles processed in 52 s
+130 tiles processed in 57 s
+{"tiles":130,"rows":3120,"localBytes":26133277,"networkBytes":0,"seconds":56.8699138,"peakKiB":159144,"versions":{"node":"v24.24.0"}}

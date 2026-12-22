@@ -1,0 +1,11 @@
+10 tiles 9 seconds
+20 tiles 17 seconds
+30 tiles 27 seconds
+40 tiles 35 seconds
+50 tiles 45 seconds
+60 tiles 54 seconds
+70 tiles 61 seconds
+80 tiles 70 seconds
+90 tiles 78 seconds
+100 tiles 85 seconds
+{"tiles":106,"rows":6996,"local":22170360,"methods":[["disk",32],["disk",40],["disk",48],["disk",56],["disk",64],["disk",72],["disk",80],["disk",88],["disk",96],["disk",112],["disk",128],["adaptive",32],["adaptive",40],["adaptive",48],["adaptive",56],["adaptive",64],["adaptive",72],["adaptive",80],["adaptive",88],["adaptive",96],["adaptive",112],["adaptive",128],["guided",32],["guided",40],["guided",48],["guided",56],["guided",64],["guided",72],["guided",80],["guided",88],["guided",96],["guided",112],["guided",128]],"seconds":90.88508039999999,"peakKiB":158112}
