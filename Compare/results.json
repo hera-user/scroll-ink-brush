@@ -1,0 +1,426 @@
+{
+  "totals": [
+    {
+      "set": "first",
+      "aim": "centered",
+      "method": "guided",
+      "n": 58,
+      "clicks": 58,
+      "start": 6753642,
+      "fixed": 1810549,
+      "introduced": 129938,
+      "unknown": 49058,
+      "changed": 1989545,
+      "net": 1680611,
+      "left": 5073031,
+      "pct": 24.8845
+    },
+    {
+      "set": "first",
+      "aim": "centered",
+      "method": "adaptive",
+      "n": 58,
+      "clicks": 58,
+      "start": 6753642,
+      "fixed": 1662803,
+      "introduced": 137999,
+      "unknown": 30788,
+      "changed": 1831590,
+      "net": 1524804,
+      "left": 5228838,
+      "pct": 22.5775,
+      "guidedWinsTiesLosses": [
+        55,
+        1,
+        2
+      ]
+    },
+    {
+      "set": "first",
+      "aim": "centered",
+      "method": "round",
+      "n": 58,
+      "clicks": 58,
+      "start": 6753642,
+      "fixed": 1123734,
+      "introduced": 113835,
+      "unknown": 9545,
+      "changed": 1247114,
+      "net": 1009899,
+      "left": 5743743,
+      "pct": 14.9534,
+      "guidedWinsTiesLosses": [
+        55,
+        0,
+        3
+      ]
+    },
+    {
+      "set": "first",
+      "aim": "displaced",
+      "method": "guided",
+      "n": 58,
+      "clicks": 58,
+      "start": 6753642,
+      "fixed": 1376398,
+      "introduced": 188651,
+      "unknown": 48396,
+      "changed": 1613445,
+      "net": 1187747,
+      "left": 5565895,
+      "pct": 17.5868
+    },
+    {
+      "set": "first",
+      "aim": "displaced",
+      "method": "adaptive",
+      "n": 58,
+      "clicks": 58,
+      "start": 6753642,
+      "fixed": 1264448,
+      "introduced": 203000,
+      "unknown": 33491,
+      "changed": 1500939,
+      "net": 1061448,
+      "left": 5692194,
+      "pct": 15.7167,
+      "guidedWinsTiesLosses": [
+        44,
+        0,
+        14
+      ]
+    },
+    {
+      "set": "first",
+      "aim": "displaced",
+      "method": "round",
+      "n": 58,
+      "clicks": 58,
+      "start": 6753642,
+      "fixed": 1040977,
+      "introduced": 144030,
+      "unknown": 10068,
+      "changed": 1195075,
+      "net": 896947,
+      "left": 5856695,
+      "pct": 13.2809,
+      "guidedWinsTiesLosses": [
+        37,
+        0,
+        21
+      ]
+    },
+    {
+      "set": "second",
+      "aim": "centered",
+      "method": "guided",
+      "n": 72,
+      "clicks": 69,
+      "start": 6846867,
+      "fixed": 1909994,
+      "introduced": 146533,
+      "unknown": 16805,
+      "changed": 2073332,
+      "net": 1763461,
+      "left": 5083406,
+      "pct": 25.7557
+    },
+    {
+      "set": "second",
+      "aim": "centered",
+      "method": "adaptive",
+      "n": 72,
+      "clicks": 69,
+      "start": 6846867,
+      "fixed": 1692597,
+      "introduced": 176490,
+      "unknown": 11356,
+      "changed": 1880443,
+      "net": 1516107,
+      "left": 5330760,
+      "pct": 22.1431,
+      "guidedWinsTiesLosses": [
+        65,
+        4,
+        3
+      ]
+    },
+    {
+      "set": "second",
+      "aim": "centered",
+      "method": "round",
+      "n": 72,
+      "clicks": 69,
+      "start": 6846867,
+      "fixed": 1186229,
+      "introduced": 169367,
+      "unknown": 4613,
+      "changed": 1360209,
+      "net": 1016862,
+      "left": 5830005,
+      "pct": 14.8515,
+      "guidedWinsTiesLosses": [
+        61,
+        5,
+        6
+      ]
+    },
+    {
+      "set": "second",
+      "aim": "displaced",
+      "method": "guided",
+      "n": 72,
+      "clicks": 69,
+      "start": 6846867,
+      "fixed": 1315584,
+      "introduced": 179624,
+      "unknown": 11834,
+      "changed": 1507042,
+      "net": 1135960,
+      "left": 5710907,
+      "pct": 16.5909
+    },
+    {
+      "set": "second",
+      "aim": "displaced",
+      "method": "adaptive",
+      "n": 72,
+      "clicks": 69,
+      "start": 6846867,
+      "fixed": 1218799,
+      "introduced": 192636,
+      "unknown": 9238,
+      "changed": 1420673,
+      "net": 1026163,
+      "left": 5820704,
+      "pct": 14.9873,
+      "guidedWinsTiesLosses": [
+        51,
+        3,
+        18
+      ]
+    },
+    {
+      "set": "second",
+      "aim": "displaced",
+      "method": "round",
+      "n": 72,
+      "clicks": 69,
+      "start": 6846867,
+      "fixed": 1100805,
+      "introduced": 173474,
+      "unknown": 3398,
+      "changed": 1277677,
+      "net": 927331,
+      "left": 5919536,
+      "pct": 13.5439,
+      "guidedWinsTiesLosses": [
+        41,
+        4,
+        27
+      ]
+    }
+  ],
+  "selected": [
+    {
+      "set": "first",
+      "name": "G-5120-4096.bin",
+      "aim": "centered",
+      "point": [
+        116,
+        52,
+        0
+      ],
+      "before": 95492,
+      "scored": 985699,
+      "guided": {
+        "fixed": 14368,
+        "introduced": 1906,
+        "unknown": 0,
+        "changed": 16274,
+        "net": 12462,
+        "left": 83030,
+        "digest": "34ae79779a2cce309ce9f22cd0ff5741eee0875dd001e8047ca5faab058c2832"
+      },
+      "adaptive": {
+        "fixed": 13980,
+        "introduced": 2290,
+        "unknown": 0,
+        "changed": 16270,
+        "net": 11690,
+        "left": 83802,
+        "digest": "6d14da3b16566ef8027c9a378f677f97e9243d83a2330c582118458491755b58"
+      },
+      "round": {
+        "fixed": 14934,
+        "introduced": 3137,
+        "unknown": 0,
+        "changed": 18071,
+        "net": 11797,
+        "left": 83695,
+        "digest": "f15455b43287ba622cbe100cdfb21fd62f495abca4d2c78d7857b50e4d55545e"
+      },
+      "why": "Median"
+    },
+    {
+      "set": "first",
+      "name": "H-18432-20480.bin",
+      "aim": "centered",
+      "point": [
+        508,
+        556,
+        1
+      ],
+      "before": 104292,
+      "scored": 692738,
+      "guided": {
+        "fixed": 24371,
+        "introduced": 9445,
+        "unknown": 0,
+        "changed": 33816,
+        "net": 14926,
+        "left": 89366,
+        "digest": "659e9d8d8b11f3d238e7d48363848b0b7ffb4dd9f0c25806168561a910ed1dd5"
+      },
+      "adaptive": {
+        "fixed": 23353,
+        "introduced": 8445,
+        "unknown": 0,
+        "changed": 31798,
+        "net": 14908,
+        "left": 89384,
+        "digest": "b0b913aab285052ccfbc03064bdb1f92b79a1e26957c873c0ec4635b7842ab8d"
+      },
+      "round": {
+        "fixed": 20484,
+        "introduced": 2948,
+        "unknown": 0,
+        "changed": 23432,
+        "net": 17536,
+        "left": 86756,
+        "digest": "ea7a6a7f8acee204010a9d84e334fca5c5ab76b1972e3a86fb32cbb466efd56c"
+      },
+      "why": "Median"
+    },
+    {
+      "set": "first",
+      "name": "J-16384-10240.bin",
+      "aim": "centered",
+      "point": [
+        348,
+        564,
+        1
+      ],
+      "before": 82547,
+      "scored": 777106,
+      "guided": {
+        "fixed": 52069,
+        "introduced": 2343,
+        "unknown": 0,
+        "changed": 54412,
+        "net": 49726,
+        "left": 32821,
+        "digest": "0cd385730e8a4ce4dff604ef7487b1a604ec3e8e57fb7ea785579ce1c053e813"
+      },
+      "adaptive": {
+        "fixed": 48179,
+        "introduced": 2673,
+        "unknown": 0,
+        "changed": 50852,
+        "net": 45506,
+        "left": 37041,
+        "digest": "8aaea696271388d4ad0f5c397c16048661b47f681597e085031b2ac241172a9f"
+      },
+      "round": {
+        "fixed": 24313,
+        "introduced": 0,
+        "unknown": 0,
+        "changed": 24313,
+        "net": 24313,
+        "left": 58234,
+        "digest": "42f9fb7fd1a88c9102554bfc7ac72817820cbfdfc0785d540a8a45628cc12631"
+      },
+      "why": "Median"
+    },
+    {
+      "set": "first",
+      "name": "K-3072-10240.bin",
+      "aim": "centered",
+      "point": [
+        932,
+        348,
+        0
+      ],
+      "before": 136796,
+      "scored": 862282,
+      "guided": {
+        "fixed": 38456,
+        "introduced": 0,
+        "unknown": 4045,
+        "changed": 42501,
+        "net": 38456,
+        "left": 98340,
+        "digest": "144c01cfe5406f2f0bb563d1f4dc19c2defa3848badad4d8569e52d689fd71f5"
+      },
+      "adaptive": {
+        "fixed": 37362,
+        "introduced": 0,
+        "unknown": 4146,
+        "changed": 41508,
+        "net": 37362,
+        "left": 99434,
+        "digest": "575ec74f3653beeb57164a885ba2e2679a7a6d4fae7d2eb9e4f64e2a5fd65cf3"
+      },
+      "round": {
+        "fixed": 24290,
+        "introduced": 0,
+        "unknown": 0,
+        "changed": 24290,
+        "net": 24290,
+        "left": 112506,
+        "digest": "220abc3255441d749421ba252af54e347a3c350bf46fce154301b1eec73ada92"
+      },
+      "why": "Median"
+    },
+    {
+      "set": "first",
+      "name": "H-19456-18432.bin",
+      "aim": "displaced",
+      "point": [
+        948,
+        76,
+        0
+      ],
+      "before": 58805,
+      "scored": 681891,
+      "guided": {
+        "fixed": 4756,
+        "introduced": 0,
+        "unknown": 0,
+        "changed": 4756,
+        "net": 4756,
+        "left": 54049,
+        "digest": "557277ff0516c0b2954782b541f567b2f3bf5414def673235253907895fdbb19"
+      },
+      "adaptive": {
+        "fixed": 5200,
+        "introduced": 0,
+        "unknown": 0,
+        "changed": 5200,
+        "net": 5200,
+        "left": 53605,
+        "digest": "436303ae59f9f2267037c9bf252461f31c67a22ad8f79fc33d7fbd5d227f140b"
+      },
+      "round": {
+        "fixed": 15447,
+        "introduced": 733,
+        "unknown": 0,
+        "changed": 16180,
+        "net": 14714,
+        "left": 44091,
+        "digest": "affb0e1cb169508ce58d13880cd5dc1af8e61339ec2ada59cf74de1d352e0391"
+      },
+      "why": "Stress test"
+    }
+  ]
+}

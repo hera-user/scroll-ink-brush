@@ -2,6 +2,16 @@
 
 Correct an ink prediction with a click or a stroke. Compare the draft with published labels and five CT layers, then export the ink **and** background you actually reviewed. The editor runs locally in Chrome on eight published Vesuvius Challenge surfaces.
 
+## Try the brush without installing anything
+
+[Download the offline comparison](Compare/Compare.html) using GitHub’s **Download raw file** button. Open it in Chrome, select **PHerc. 139** and switch between **Centered** and **Off-center**. Click any image to try the same correction with all three brushes. **Stress test** shows where the round brush does better.
+
+The examples below use the middle tile by starting disagreement on each surface. Coral shows extra ink and mint shows missed ink relative to published labels. Each number under a brush counts how many disagreements it removed after subtracting the ones it introduced.
+
+![Four starting drafts compared with Round, Adaptive and Guided. Guided leads on three illustrated tiles and Round leads on one.](Compare/four-scrolls.svg)
+
+One centered simulated click removed **24.9%** of the initial disagreements across the first 58 patches with Guided, **22.6%** with Adaptive and **15.0%** with Round. The advantage shrank off-center. Click positions used the published labels. [See all 130 patches, limitations, reproduction steps and data credits](Compare/README.md).
+
 ## Try one stroke on PHerc. 139
 
 Download the source, unzip it and run this command from the folder containing `start.cjs`. Use [Node.js 24](https://nodejs.org/). No extra packages or GPU are needed.
@@ -56,6 +66,6 @@ This checks or fetches the 58 original patches. Add `--offline` to use only the 
 
 ## Scope and credit
 
-The [original release](https://github.com/hera-user/scroll-ink-brush/tree/beaf64bf92e17d0e2b172967066f8e2ffe35eef8) contains Guided clicks and TIFF review export. Trace, practice, navigation, the independent converter and resume support came later. The measurements use scripted inputs. No human time saving, model improvement or new reading is established.
+The [original release](https://github.com/hera-user/scroll-ink-brush/tree/beaf64bf92e17d0e2b172967066f8e2ffe35eef8) contains Guided clicks and TIFF review export. Trace, practice, navigation, the offline comparison, the independent converter and resume support came later. The measurements use scripted inputs. No human time saving, model improvement or new reading is established.
 
-This independent AI-assisted project supplies [MIT-licensed code](LICENSE), methods and measurements. Data are fetched separately. See the [credits and usage terms](Scroll-Ink-Brush/README.md#review-and-credit) for *Vesuvius Challenge – CT Scans of Herculaneum Papyri*. The [organizers' data terms](https://vesuviuschallenge.org/data), normally CC BY-NC 4.0, still apply to the data and their derivatives.
+This independent AI-assisted project supplies [MIT-licensed code](LICENSE), methods and measurements. The editor fetches data separately. The offline comparison contains five repacked public prediction and label examples. See the [credits and usage terms](Scroll-Ink-Brush/README.md#review-and-credit) for *Vesuvius Challenge – CT Scans of Herculaneum Papyri*. The [organizers' data terms](https://vesuviuschallenge.org/data), normally CC BY-NC 4.0, still apply to the data and their derivatives.

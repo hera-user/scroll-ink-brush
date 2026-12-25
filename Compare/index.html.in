@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>One click, three brushes · Scroll Ink Brush</title>
+<style>
+:root{color-scheme:light;--paper:#f6f5f0;--type:#183137;--muted:#516266;--line:#d4dbd6;--sea:#006956;--soft:#e4f2ed;--leaf:#137865}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--type);font:15px/1.46 system-ui,"Segoe UI",sans-serif;margin:0;-webkit-font-smoothing:antialiased}
+main{max-width:1420px;width:94%;margin:0 auto;padding:20px 0 36px}
+header,nav,.row,.legend,.choose,.set,footer,.lead,.readout,.toggle{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.row,footer,.lead,.readout{justify-content:space-between}
+header{padding:0 0 16px;border-bottom:1px solid var(--line)}
+.brand{font-weight:740;letter-spacing:-.3px;font-size:17px;display:flex;align-items:center;gap:10px}
+.brand svg{color:var(--leaf)}.state{font-size:13px;font-weight:550;color:var(--muted);display:flex;gap:8px;align-items:center}
+.state:before{content:"";width:8px;height:8px;background:var(--leaf);border-radius:50%}
+h1{font:normal clamp(32px,3.2vw,50px)/1.09 Georgia,serif;letter-spacing:-1.45px;margin:0 0 7px}
+h2,h3,p{margin:0}.lead{margin:22px 0 18px;align-items:flex-end}.lead p,.note,.explain,.meta,footer{color:var(--muted)}
+button,a,summary{cursor:pointer}button{color:inherit;border:1px solid #c9d3ce;background:#fffefa;font:600 14px/1.3 inherit;font-family:inherit;font-size:14px;line-height:1.3;font-weight:600;padding:9px 13px;border-radius:8px}
+button:hover{border-color:var(--leaf);background:var(--soft)}button:focus-visible,a:focus-visible,summary:focus-visible,canvas:focus-visible{outline:3px solid #b66513;outline-offset:3px}
+button[aria-pressed="true"]{color:white;background:var(--sea);border-color:var(--sea)}
+nav{gap:7px}nav button:last-child{margin-left:4px}nav button:last-child:not([aria-pressed="true"]){color:#8b3c24;border-color:#d8b69f}
+.workspace{border-block:1px solid var(--line);padding:14px 0;display:flex;flex-direction:column;gap:14px}
+.set{gap:6px}.choose{gap:18px}.set span{color:var(--muted);font-size:13px;font-weight:650;margin-right:3px}
+.set button{font-size:13px;padding:7px 10px;border-radius:6px;font-weight:600}
+#reset{border:0;background:transparent;color:var(--sea);padding-right:0}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+article{min-width:0;overflow:hidden;background:#fffefa;border-radius:12px;border:1px solid var(--line)}
+article h2{font-size:16px;letter-spacing:-.2px}article .row{padding:10px 13px;gap:4px}
+.meta{font-size:12.5px;font-weight:500}.panel{position:relative;line-height:0;background:#1d2932}
+canvas{cursor:crosshair;display:block;width:100%;height:auto;aspect-ratio:1;touch-action:manipulation}
+canvas:focus-visible{outline-offset:-4px}
+.pin{pointer-events:none;position:absolute;display:block;width:14px;height:14px;border-radius:50%;border:2px solid #ffdf61;box-shadow:0 0 0 1.5px #142426,inset 0 0 0 1.25px #142426;transform:translate(-50%,-50%)}
+.stat{padding:10px 13px 12px;font-variant-numeric:tabular-nums}
+.stat strong{display:block;font-size:clamp(20px,1.8vw,28px);letter-spacing:-.6px;font-weight:700;line-height:1.2}
+.stat strong.good{color:var(--sea)}.stat strong.bad{color:#ab3922}
+.stat span{font-size:13px;color:var(--muted)}
+.legend{font-size:13px;color:var(--muted);gap:8px 18px}
+.key{display:inline-flex;align-items:center;gap:7px}
+.key i{display:inline-block;width:13px;height:13px;border-radius:3px}
+i.coral{background:#ff7363}i.mint{background:#32d1b6}i.gray{background:repeating-linear-gradient(135deg,#58636e,#58636e 3px,#889398 3px,#889398 5px)}
+i.ring{border-radius:50%;background:transparent;border:2px solid #e6b622;box-shadow:0 0 0 1px #273944}
+i.dark{background:#1d2932}i.white{background:#f8f1d8;border:1px solid #b4ae9f}
+#where{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.readout{align-items:baseline;gap:5px}#summary{font-size:16px;font-weight:670}.explain{font-size:14px;margin-top:4px}
+details{border-bottom:1px solid var(--line);padding:12px 0}summary{font-weight:650;font-size:15px}
+details p{max-width:92ch;margin:10px 0}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;margin:12px 0;text-align:right;font-size:14px}
+td,th{padding:7px 12px;border-bottom:1px solid var(--line)}th:first-child{text-align:left}thead th{background:#e8ece7}
+footer{font-size:13px;margin-top:14px}a{color:var(--sea);text-decoration:underline;text-underline-offset:3px}
+pre{font:12px/1.45 ui-monospace,monospace;white-space:pre-wrap}#failure{color:#963715;font-weight:650}
+[hidden]{display:none!important}
+@media(max-width:1020px){main{width:95%}.grid{gap:8px}article .row{padding:8px 10px}.stat{padding:9px}.stat span{font-size:12px}article h2{font-size:15px}.meta{font-size:12px}}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}main{width:94%;padding-top:14px}.lead{margin:16px 0}.choose{gap:8px}nav{gap:6px}nav button{font-size:13px;padding:7px 9px}nav button:last-child{margin:0}.legend{font-size:12px}.brand{font-size:15px}.state{font-size:12px}.set{gap:4px}.set span{font-size:12px}.set button{font-size:12px;padding:7px}.lead p{font-size:14px}.workspace{gap:10px}article .row{align-items:flex-start;flex-direction:column;gap:0}th,td{white-space:nowrap}.stat strong{font-size:19px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="brand"><svg width="29" height="28" viewBox="0 0 29 28" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 8c6-7 15-7 23 1M3 14c6-7 15-7 23 1M3 20c6-7 15-7 23 1M4 25c6-5 14-5 20 0"/></g></svg>Scroll Ink Brush</div>
+ <div class="state">Offline practice · No uploads</div>
+</header>
+<div class="lead">
+ <div><h1>One click, three brushes</h1><p>Click any image to flip ink or paper at that point. Each click starts fresh for all three brushes.</p></div>
+ <nav id="samples" aria-label="Real scroll example"></nav>
+</div>
+<noscript>Enable JavaScript to compare the brushes. All data are inside this file.</noscript>
+<p id="failure" role="alert"></p>
+<div id="loading" role="status">Checking the example data…</div>
+<section class="workspace" aria-label="Brush comparison" hidden id="stage">
+ <div class="row">
+  <div class="choose">
+   <div class="set" id="aim" role="group" aria-label="Simulated click">
+    <span>Example</span><button data-key="centered">Centered</button><button data-key="displaced">Off-center</button>
+   </div>
+   <div class="set" id="layer" role="group" aria-label="Display mode">
+    <span>Show</span><button data-key="errors">Differences</button><button data-key="draft">Ink masks</button>
+   </div>
+   <div class="set" id="zoom" role="group" aria-label="Zoom">
+    <span>View</span><button data-key="512">Close-up</button><button data-key="1024">Full tile</button>
+   </div>
+  </div>
+  <button id="reset">↺ Reset example</button>
+ </div>
+ <div class="grid" id="panels"></div>
+ <div class="row">
+  <div class="legend" id="key"></div>
+  <button id="reference" aria-pressed="false">Show published labels</button>
+ </div>
+ <div aria-live="polite" aria-atomic="true">
+  <div class="readout"><p id="summary"></p><p id="where"></p></div>
+  <p class="explain" id="note"></p>
+ </div>
+</section>
+<details id="tally">
+ <summary>See the pixel counts</summary>
+ <div class="scroll"><table>
+  <thead><tr><th>Brush</th><th>Fixed</th><th>Introduced</th><th>Unscored changes</th><th>Net reduction</th><th>Remaining</th></tr></thead>
+  <tbody id="counts"></tbody>
+ </table></div>
+ <p>Net reduction counts fixed disagreements minus newly introduced ones on the entire 1024 × 1024 tile. Changes where no label is available are counted separately. The published labels are a reference and can contain mistakes.</p>
+</details>
+<details id="method">
+ <summary>How the examples were chosen</summary>
+ <p>The starting draft is the released model prediction with scores of 128 or higher treated as ink. Four examples are the lower median by initial disagreement on each of four surfaces. The stress test is the example where off-center Round beats Guided by the most pixels among the original 58 patches.</p>
+ <p>Centered uses the published labels to pick a point well inside an area of disagreement. Off-center attempts a shift toward the edge, keeping the original point if the shifted position is unsuitable. The same signed click goes to all three brushes. You can also click the images or focus a panel and use the arrow keys to move the click. Hold Shift for 8-pixel steps.</p>
+ <p>Round uses a fixed 88-pixel radius. Adaptive adjusts its radius based on nearby pixels in the draft. Guided also follows the local model scores and keeps the correction connected. The two variable brushes use size 128. Only their starting draft and scores affect the shape. The reference is used to choose simulated points and measure differences.</p>
+ <p>These are simulations of annotation tools. They cannot establish human speed, a better trained model or a new reading. Nothing in this practice file is saved as a label.</p>
+</details>
+<details>
+ <summary>Source, credit and licenses</summary>
+ <p id="source"></p>
+ <p>Giorgio Angelotti, Stephen Parsons, Sean Johnson, Elian Rafael Dal Prà, Johannes Rudolph, Paul Tafforeau, Alessandro Mirone, Paul Henderson, Hendrik Schilling, Forrest McDonald, David Josey, Youssef Nader, C. Seth Parker, W. Brent Seales. <cite>Vesuvius Challenge – CT Scans of Herculaneum Papyri.</cite> Vesuvius Challenge.</p>
+ <p>Official <a href="https://vesuviuschallenge.org/data" target="_blank" rel="noreferrer">data and usage terms</a>. Five tiles from public ink predictions and labels are repacked for offline use. The display thresholds predictions, combines supervision with labels, simulates edits, crops, scales and color-codes the results. Data and derivative images remain subject to their own terms, normally <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noreferrer">CC BY-NC 4.0</a>. This independent project used AI assistance. The code license follows.</p>
+ <pre>/*LICENSE*/</pre>
+</details>
+<footer>
+ <span>Practice only · No sign-in, tracking or training export</span>
+ <a href="https://github.com/hera-user/scroll-ink-brush" target="_blank" rel="noreferrer">Get the full editor on GitHub ↗</a>
+</footer>
+</main>
+<script>/*BRUSH*/</script>
+<script>/*FIRST*/</script>
+<script>/*PLOT*/</script>
+<script>const examples=/*EXAMPLES*/;</script>
+<script>/*PAGE*/</script>
+</body>
+</html>
